@@ -994,3 +994,37 @@ A running log of what was built and why. Newest at the bottom.
   the card, text "Order the Collected Moments print", link
   `/shop/prints#print-collected-moments` (that product already existed in
   `products.ts`; nothing added there).
+
+## Her Art page: background color
+- `src/pages/art.astro`: `background: #cbcf44;` added to the existing
+  `:global(body:has(.art-cards))` rule, so only the Her Art page's background
+  changes (every other page keeps the cream `#fffdf8` from BaseLayout).
+
+## Her Art page: smaller doors
+- `src/pages/art.astro`, `.art-cards`: columns are now fixed widths instead of
+  filling the page, so the doors (which fill their column, keeping proportions)
+  are: 260px wide on desktop (gap 4rem), 200px under 1000px (gap 2rem), and
+  one per row at 220px under 700px. `justify-content: center` centers the row;
+  `align-items: end` lines the doors up along the bottom.
+  LinkCard (hover swing, links) is unchanged.
+
+## Headstones series: clickable graveyard
+- `src/data/headstones.ts`: each entry has an `image` field (the close-up's file
+  name in `src/assets/images/series/headstones/`); header comment fixed
+  (`graveyard.jpg`, not `graveyard-1200.jpg`).
+  - boredom-headstone.jpg, lady-tulips-headstone.jpg, guywholaughed-headstone.jpg,
+    blessings-headstone.jpg, own-world-headstone.jpeg
+- New `src/components/Graveyard.astro`: "Click a headstone to read it.", then the
+  graveyard photo full bleed (100vw) inside a `position: relative` box, with one
+  transparent `<button>` per headstone, `position: absolute` at its box
+  percentages. aria-label = the headstone's text. Hover/focus: warm glow
+  (box-shadow); keyboard focus also gets an outline.
+  - Close-ups are found by file name with `import.meta.glob` (Vite: import a
+    whole folder at once); a wrong name stops the build with an error.
+- `src/components/Lightbox.astro`: new optional `data-lightbox-caption`; shown as
+  white text under the photo (the photo shrinks a little to make room).
+  Triggers without it look the same as before.
+- `src/pages/art/series/[slug].astro`: on `headstones` only, the `<h1>` is
+  `sr-only` (hidden on screen, read by screen readers), and `<Graveyard />`
+  replaces the photo grid / placeholder. The description stays above it.
+- `headstones-750.jpg` (Deb's drawing of nine headstones) is unused for now.

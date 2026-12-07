@@ -9,6 +9,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PhotoGrid from '../../../components/PhotoGrid.astro';
 import Lightbox from '../../../components/Lightbox.astro';
 import ArtBubble from '../../../components/ArtBubble.astro';
+import Graveyard from '../../../components/Graveyard.astro';
 import { lightboxSrc } from '../../../lib/lightbox';
 import { series, type Series } from '../../../data/series';
 
@@ -30,11 +31,15 @@ const paragraphs = Array.isArray(s.description) ? s.description : [s.description
 
 // URL of a large copy of the intro photo, for the lightbox (none if there's no intro photo).
 const introFull = s.introImage ? await lightboxSrc(s.introImage) : undefined;
+
+// Headstones has its own clickable graveyard instead of a photo grid.
+const isHeadstones = s.slug === 'headstones';
 ---
 
 <BaseLayout title={s.title}>
 	<article class="series-page">
-		<h1>{s.title}</h1>
+		{/* On Headstones the title is for screen readers only (sr-only); the graveyard speaks for itself. */}
+		<h1 class:list={{ 'sr-only': isHeadstones }}>{s.title}</h1>
 		{
 			s.introImage ? (
 				<div class="intro">
@@ -64,7 +69,9 @@ const introFull = s.introImage ? await lightboxSrc(s.introImage) : undefined;
 		}
 
 		{
-			s.photos && s.photos.length > 0 ? (
+			isHeadstones ? (
+				<Graveyard />
+			) : s.photos && s.photos.length > 0 ? (
 				<PhotoGrid photos={s.photos} />
 			) : (
 				<div class="placeholder pieces">[Pieces in this series go here]</div>
@@ -93,6 +100,18 @@ const introFull = s.introImage ? await lightboxSrc(s.introImage) : undefined;
 	}
 	h1 {
 		margin: 1rem 0 0.5rem;
+	}
+	/* Hidden on screen but still read by screen readers (a standard pattern). */
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
 	}
 	.description {
 		max-width: 65ch;

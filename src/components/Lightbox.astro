@@ -10,6 +10,8 @@
 //   2. Make any button a trigger by giving it two attributes:
 //        data-lightbox-src="<URL of the large photo>"
 //        data-lightbox-alt="<description of the photo>"
+//      and, optionally, a caption shown under the photo:
+//        data-lightbox-caption="<text>"
 //      Get the large photo's URL with lightboxSrc() from src/lib/lightbox.ts.
 //
 // This component draws nothing itself. The script creates the dialog the first
@@ -40,6 +42,22 @@
 		height: auto;
 		object-fit: contain; /* the whole photo, uncropped */
 	}
+	/* Optional caption under the photo. width: 0 + min-width: 100% keeps a long
+	   caption from making the dialog wider than the photo; it wraps instead. */
+	.lightbox-caption {
+		width: 0;
+		min-width: 100%;
+		margin: 0;
+		padding: 0.75rem 0.5rem 0;
+		color: #fff;
+		font-size: 1.125rem;
+		line-height: 1.4;
+		text-align: center;
+	}
+	/* With a caption, the photo leaves room for it below. */
+	.lightbox--captioned .lightbox-image {
+		max-height: calc(92vh - 6rem);
+	}
 	.lightbox-close {
 		position: fixed;
 		top: 0.75rem;
@@ -63,10 +81,11 @@
 <script>
 	let dialog: HTMLDialogElement | null = null;
 	let img: HTMLImageElement | null = null;
+	let caption: HTMLParagraphElement | null = null;
 
 	// Build the dialog once, the first time it's needed.
 	function getDialog() {
-		if (dialog && img) return { dialog, img };
+		if (dialog && img && caption) return { dialog, img, caption };
 
 		dialog = document.createElement('dialog');
 		dialog.className = 'lightbox';
@@ -83,7 +102,11 @@
 		img.className = 'lightbox-image';
 		img.alt = '';
 
-		dialog.append(closeBtn, img);
+		caption = document.createElement('p');
+		caption.className = 'lightbox-caption';
+		caption.hidden = true;
+
+		dialog.append(closeBtn, img, caption);
 		document.body.append(dialog);
 
 		// Clicking the dark backdrop reports the <dialog> itself as the target
@@ -94,7 +117,7 @@
 		// Clear the photo after closing so the old one doesn't flash next time.
 		dialog.addEventListener('close', () => img!.removeAttribute('src'));
 
-		return { dialog, img };
+		return { dialog, img, caption };
 	}
 
 	// One listener for the whole page: any click on (or inside) an element with
@@ -103,9 +126,14 @@
 	document.addEventListener('click', (e) => {
 		const trigger = (e.target as Element).closest<HTMLElement>('[data-lightbox-src]');
 		if (!trigger) return;
-		const { dialog, img } = getDialog();
+		const { dialog, img, caption } = getDialog();
 		img.src = trigger.dataset.lightboxSrc ?? '';
 		img.alt = trigger.dataset.lightboxAlt ?? '';
+		// Caption: shown only when the trigger has one.
+		const text = trigger.dataset.lightboxCaption ?? '';
+		caption.textContent = text;
+		caption.hidden = !text;
+		dialog.classList.toggle('lightbox--captioned', Boolean(text));
 		dialog.showModal();
 	});
 </script>

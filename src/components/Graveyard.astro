@@ -1,0 +1,120 @@
+---
+// Graveyard.astro
+// The Headstones series' clickable graveyard: the graveyard photo, full screen
+// width, with one invisible button over each of Deb's five painted headstones.
+// Clicking one opens its close-up in the shared Lightbox, with its text as the caption.
+//
+// The headstones (text, click box, close-up file name) live in src/data/headstones.ts.
+//
+// Usage (on the Headstones series page):
+//   <Graveyard />
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Lightbox from './Lightbox.astro';
+import { lightboxSrc } from '../lib/lightbox';
+import { headstones } from '../data/headstones';
+import graveyard from '../assets/images/series/headstones/graveyard.jpg';
+
+// Every image in the headstones folder, keyed by its path. import.meta.glob is
+// Vite's way to import a whole folder at once; eager: true loads them now.
+// This is how a plain file name in headstones.ts becomes an optimized image.
+const folder = '../assets/images/series/headstones/';
+const files = import.meta.glob<{ default: ImageMetadata }>(
+	'../assets/images/series/headstones/*.{jpg,jpeg,png}',
+	{ eager: true },
+);
+
+// For each headstone: the URL of a large copy of its close-up, for the lightbox.
+const stones = await Promise.all(
+	headstones.map(async (h) => {
+		const file = files[folder + h.image];
+		if (!file) {
+			throw new Error(`headstones.ts: "${h.image}" (id "${h.id}") is not in src/assets/images/series/headstones/`);
+		}
+		return { ...h, full: await lightboxSrc(file.default) };
+	}),
+);
+---
+
+<p class="graveyard-hint">Click a headstone to read it.</p>
+
+<!-- The photo and the buttons share this box. The box is exactly the photo's
+     size (the photo is full width, height auto), so a button placed at, say,
+     left: 14.4% always lands 14.4% of the way across the photo. -->
+<div class="graveyard">
+	<Image
+		src={graveyard}
+		alt="A snowy graveyard at sunset with five of Deb's colorful painted headstones standing among the real gray ones"
+		widths={[600, 900, 1200]}
+		sizes="100vw"
+		class="graveyard-photo"
+	/>
+	{
+		stones.map((h) => (
+			<button
+				type="button"
+				class="headstone"
+				style={`left: ${h.box.left}%; top: ${h.box.top}%; width: ${h.box.width}%; height: ${h.box.height}%;`}
+				aria-label={h.text}
+				aria-haspopup="dialog"
+				data-lightbox-src={h.full}
+				data-lightbox-alt="Close-up of Deb's painted headstone"
+				data-lightbox-caption={h.text}
+			/>
+		))
+	}
+</div>
+
+<Lightbox />
+
+<style>
+	.graveyard-hint {
+		margin: 0 0 1rem;
+		font-style: italic;
+	}
+
+	/* Full bleed (edge to edge, same trick as PhotoGrid): 100vw wide, pulled left
+	   so its left edge sits on the window's left edge. */
+	.graveyard {
+		position: relative; /* the buttons are placed against this box */
+		width: 100vw;
+		margin: 0 0 2rem calc(50% - 50vw);
+	}
+	.graveyard-photo {
+		display: block;
+		width: 100%;
+		height: auto; /* keeps the photo's shape, so the % boxes stay on target */
+	}
+
+	/* One invisible button per painted headstone. Its position and size come
+	   from the headstone's box (percentages) in the style="" attribute. */
+	.headstone {
+		position: absolute;
+		padding: 0;
+		border: 0;
+		border-radius: 12px;
+		background: transparent;
+		cursor: pointer;
+		transition:
+			box-shadow 0.2s ease,
+			background-color 0.2s ease;
+	}
+	/* Hover/focus: a soft warm glow around the headstone. */
+	.headstone:hover,
+	.headstone:focus-visible {
+		background: rgba(255, 245, 200, 0.12);
+		box-shadow:
+			0 0 0 3px rgba(255, 245, 200, 0.85),
+			0 0 28px 8px rgba(255, 230, 140, 0.75);
+	}
+	/* Keyboard focus: a clear outline on top of the glow. */
+	.headstone:focus-visible {
+		outline: 3px solid var(--ink);
+		outline-offset: 3px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.headstone {
+			transition: none;
+		}
+	}
+</style>

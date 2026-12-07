@@ -44,6 +44,7 @@ import moreDoor from '../assets/images/her-art/more-to-marvel-at-door.png';
 		flex-direction: column;
 		min-height: 100vh;
 		min-height: 100dvh; /* phones: the visible height, minus browser toolbars */
+		background: #cbcf44; /* this page's background color (the site default is cream #fffdf8, set in BaseLayout) */
 	}
 	:global(main:has(> .art-cards)) {
 		flex: 1;
@@ -54,12 +55,16 @@ import moreDoor from '../assets/images/her-art/more-to-marvel-at-door.png';
 		width: 100%;
 	}
 
-	/* Three equal columns side by side on desktop (Series, Installations, More to Marvel At). */
+	/* Three equal columns side by side on desktop (Series, Installations, More to Marvel At).
+	   Each column is 260px, so each door is at most 260px wide (LinkCard keeps
+	   its proportions with max-width: 100%). The row is centered with the same
+	   gap between doors, and the doors line up along their bottoms. */
 	.art-cards {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		align-items: center;
-		gap: 2rem;
+		grid-template-columns: repeat(3, 260px);
+		justify-content: center; /* center the row on the page */
+		align-items: end; /* line the doors up along the bottom */
+		gap: 4rem;
 		width: 100%;
 		max-width: 2000px;
 		margin: 0 auto;
@@ -68,10 +73,18 @@ import moreDoor from '../assets/images/her-art/more-to-marvel-at-door.png';
 		--door-max-h: calc(100dvh - 14rem);
 	}
 
-	/* Phones: one column, cards stacked. */
+	/* Tablets: a bit smaller, a bit closer together. */
+	@media (max-width: 1000px) {
+		.art-cards {
+			grid-template-columns: repeat(3, 200px);
+			gap: 2rem;
+		}
+	}
+
+	/* Phones: one door per row, about 220px wide, centered. */
 	@media (max-width: 700px) {
 		.art-cards {
-			grid-template-columns: 1fr;
+			grid-template-columns: 220px;
 			gap: 1.5rem;
 		}
 	}
