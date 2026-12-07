@@ -31,7 +31,7 @@ import foodForTheSoulImg from '../assets/images/products/books/food-for-the-soul
 import howToHaveAMarvelousDayImg from '../assets/images/products/books/how-to-have-a-marvelous-day-cover.jpg';
 // Prints
 import makeRoomForAllYouNeedImg from '../assets/images/products/prints/make-room-for-what-you-need.jpg';
-
+import collectedMomentsImg from '../assets/images/products/prints/collected-moments.jpg';
 import originalSoulSupportImg from '../assets/images/products/soul-support/soul-support-cover.jpg';
 import extraSoulSupportImg from '../assets/images/products/soul-support/extra-cover.jpg';
 
@@ -570,6 +570,24 @@ export const products: Product[] = [
 		],
 		image: makeRoomForAllYouNeedImg,
 		imageAlt: 'Make Room For All You Need print',
+		specs: [
+			{ label: 'Size', value: '8.5×11' },
+		],
+	},
+	{
+		id: 'print-collected-moments',
+		categorySlug: 'prints',
+		name: 'Collected Moments',
+		price: 18,
+		description: [
+			'This is a poetic reminder that each moment of my life is precious, and fleeting.',
+			'Moments I stood up for myself, moments I lost my way, moments I doubted, moments I turned away.',
+			'Moments I stayed, moments I hated, moments I listened, moments I waited.',
+			'Moments I took my time, moments I rushed, moments I complained, moments I gushed.',
+			'Moments I gave up, moments I allowed, moments I loved, moments I laughed out loud.',
+		],
+		image: collectedMomentsImg,
+		imageAlt: 'Collect Moments Print',
 		specs: [
 			{ label: 'Size', value: '8.5×11' },
 		],

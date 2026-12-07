@@ -4,10 +4,13 @@
 // with sprocket holes down both edges, looping forever up or down.
 // It fills its parent's height and hides whatever runs past the edges
 // (the parent decides the height). Hover pauses it; reduced motion stops it.
+// With animated={false} it's a still strip: the frames appear once, never move,
+// and grow to fill the reel's width.
 //
 // Usage:
 //   import { leftReel, getReelImages } from '../data/filmReels';
 //   <FilmReel images={getReelImages(leftReel)} direction="down" />
+//   <FilmReel images={getReelImages(leftReel)} animated={false} offsetHalfFrame />
 import { Image } from 'astro:assets';
 import type { ReelImage } from '../data/filmReels';
 
@@ -15,36 +18,48 @@ interface Props {
 	images: ReelImage[];
 	/** Which way the film runs. Default "up". */
 	direction?: 'up' | 'down';
+	/** false = a still strip that never moves. Default true. */
+	animated?: boolean;
+	/** Shift the strip up half a frame (first image cut off at the top), so it doesn't line up with a neighbor reel. */
+	offsetHalfFrame?: boolean;
 }
 
-const { images, direction = 'up' } = Astro.props;
+const { images, direction = 'up', animated = true, offsetHalfFrame = false } = Astro.props;
 
 // About 4 seconds per frame, so the speed is the same whatever the reel length.
 const duration = `${images.length * 4}s`;
+// Still reels stretch to fill their column (up to ~400px wide frames), so they
+// get bigger image files: see the `widths`/`sizes` on <Image> below.
 ---
 
-<div class:list={['film-reel', `film-reel--${direction}`]} style={`--reel-duration: ${duration};`}>
-	<!-- The strip holds the frames twice in a row; it slides by exactly one set. -->
+<div
+	class:list={['film-reel', animated ? `film-reel--${direction}` : 'film-reel--still', { 'film-reel--offset': offsetHalfFrame }]}
+	style={`--reel-duration: ${duration};`}
+>
+	<!-- A moving strip holds the frames twice in a row; it slides by exactly one set.
+	     A still strip only needs them once. -->
 	<div class="film-reel-strip">
 		<ul class="film-reel-set">
 			{
 				images.map((img) => (
 					<li>
-						<Image src={img.src} alt={img.alt} width={196} widths={[196, 392]} sizes="196px" class="film-reel-image" />
+						<Image src={img.src} alt={img.alt} width={196} widths={animated ? [196, 392] : [400, 800]} sizes={animated ? '196px' : '400px'} class="film-reel-image" />
 					</li>
 				))
 			}
 		</ul>
 		<!-- Identical copy for the seamless loop; hidden from screen readers so frames aren't read twice. -->
-		<ul class="film-reel-set" aria-hidden="true">
-			{
-				images.map((img) => (
-					<li>
-						<Image src={img.src} alt="" width={196} widths={[196, 392]} sizes="196px" class="film-reel-image" />
-					</li>
-				))
-			}
-		</ul>
+		{
+			animated && (
+				<ul class="film-reel-set" aria-hidden="true">
+					{images.map((img) => (
+						<li>
+							<Image src={img.src} alt="" width={196} widths={[196, 392]} sizes="196px" class="film-reel-image" />
+						</li>
+					))}
+				</ul>
+			)
+		}
 	</div>
 </div>
 
@@ -93,6 +108,30 @@ const duration = `${images.length * 4}s`;
 		to {
 			transform: translateY(-50%); /* % of the strip's own height = one full set */
 		}
+	}
+
+	/* Still strip: no animation, no layer hint needed. */
+	.film-reel--still .film-reel-strip {
+		animation: none;
+		will-change: auto;
+	}
+	/* A still strip fills whatever width its column gives it: the frames grow
+	   to fit, keeping the same 44px of film (holes + black) on each side.
+	   container-type makes .film-reel a "container", so 100cqw (container
+	   query width) inside it means "100% of this reel's width".
+	   The pitch variables are re-declared here so they use the new frame width. */
+	.film-reel--still {
+		container-type: inline-size;
+	}
+	.film-reel--still .film-reel-strip {
+		--frame-w: calc(100cqw - 2 * (var(--hole-edge) + var(--hole-w) + var(--hole-gap)));
+		--frame-pitch: calc(var(--frame-w) * 2 / 3 + var(--bar));
+		--hole-pitch: calc(var(--frame-pitch) / 6);
+	}
+	/* Shift the strip up by half a frame: the first image is cut off at the top
+	   edge (the reel hides overflow), so frames are staggered with no blank film. */
+	.film-reel--offset .film-reel-strip {
+		margin-top: calc(var(--frame-pitch) / -2);
 	}
 
 	/* Pause the reel under the mouse, so people can look at a drawing. */

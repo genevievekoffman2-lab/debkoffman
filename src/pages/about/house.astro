@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import houseTulips from '../../assets/images/about/house/house-tulips.jpg';
 import BenchWithCats from '../../assets/images/about/house/bench-in-foyer.jpg';
+import chandelierKitchen from '../../assets/images/about/house/chandelier-kitchen.jpg';
 ---
 
 <BaseLayout title="Deb's House">
@@ -24,7 +25,13 @@ import BenchWithCats from '../../assets/images/about/house/bench-in-foyer.jpg';
 		</p>
 		<Image
 			src={BenchWithCats}
-			alt="Shoobie and Izzy on window" 
+			alt="Shoobie and Izzy on window"
+		/>
+		<Image
+			src={chandelierKitchen}
+			alt="Deb's white kitchen with a giant hand-drawn chandelier in red, yellow, green and turquoise floating above it, and Deb smiling in a red sweater at a black-polka-dot table"
+			width={720}
+			class="house-photo"
 		/>
 		<p></p>
 		<a class="back-link" href="/about">← Back to About Deb</a>

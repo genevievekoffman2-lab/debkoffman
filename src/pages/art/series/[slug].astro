@@ -8,6 +8,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PhotoGrid from '../../../components/PhotoGrid.astro';
 import Lightbox from '../../../components/Lightbox.astro';
+import ArtBubble from '../../../components/ArtBubble.astro';
 import { lightboxSrc } from '../../../lib/lightbox';
 import { series, type Series } from '../../../data/series';
 
@@ -72,6 +73,16 @@ const introFull = s.introImage ? await lightboxSrc(s.introImage) : undefined;
 
 		<a class="back-link" href="/art/series">← Back to Series</a>
 	</article>
+
+	{/* Floating bubble, only on series that have one (same as installation pages). */}
+	{s.bubble && (
+		<ArtBubble
+			bubbleImage={s.bubble.bubbleImage}
+			cardImage={s.bubble.cardImage}
+			text={s.bubble.text}
+			href={s.bubble.href}
+		/>
+	)}
 </BaseLayout>
 
 <style>

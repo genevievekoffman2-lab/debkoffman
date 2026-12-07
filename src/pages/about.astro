@@ -8,6 +8,7 @@ import blessings from '../assets/images/about/mailchimp-blessings.png';
 import houseTulips from '../assets/images/about/house/house-tulips.jpg';
 import debPhoto from '../assets/images/about/aunt_deb_img.png';
 import tableDeb from '../assets/images/about/table-deb.jpg';
+import arrowRed from '../assets/images/shared/arrow-red.png';
 import StoryMap from '../components/StoryMap.astro';
 ---
 
@@ -32,13 +33,20 @@ import StoryMap from '../components/StoryMap.astro';
 			class="blessings"
 		/>
 
-		<!-- Deb's painted table, next to the blessings note -->
-		<Image
-			src={tableDeb}
-			alt="A painted room: a green table with a turquoise vase and a red flower, two polka-dot stools with “sit” on their seats, and a framed photo of Deb, smiling and leaning out of the frame, on a yellow-scribble wall above a purple floor"
-			width={500}
-			class="table-deb"
-		/>
+		<!-- Deb's painted table, next to the blessings note, with a handwritten
+		     note and Deb's red arrow pointing down at it from above -->
+		<div class="table-deb-wrap">
+			<div class="painting-note">
+				<p class="painting-note-text">the painting this page was designed from :)</p>
+				<Image src={arrowRed} alt="" height={140} class="painting-note-arrow" />
+			</div>
+			<Image
+				src={tableDeb}
+				alt="A painted room: a green table with a turquoise vase and a red flower, two polka-dot stools with “sit” on their seats, and a framed photo of Deb, smiling and leaning out of the frame, on a yellow-scribble wall above a purple floor"
+				width={500}
+				class="table-deb"
+			/>
+		</div>
 		</div>
 
 		 
@@ -171,6 +179,33 @@ import StoryMap from '../components/StoryMap.astro';
 		box-sizing: border-box;
 	}
 
+	/* Handwritten note + red arrow above the table picture. They sit in their
+	   own row above it (not on top of it), so they never cover the picture.
+	   The note sits beside the top of the arrow; the arrow's tip points down
+	   at the picture. Tilted opposite ways so they feel hand-placed. */
+	.painting-note {
+		display: flex;
+		justify-content: center;
+		align-items: flex-start; /* note lines up with the top of the arrow */
+		gap: 0.5rem;
+		margin-bottom: 0.25rem;
+	}
+	.painting-note-text {
+		margin: 0;
+		max-width: 14rem;
+		font-family: var(--font-hand); /* placeholder handwriting, set in BaseLayout */
+		font-size: 1.4rem;
+		line-height: 1;
+		color: #FFFFFF;
+		transform: rotate(3deg);
+	}
+	.painting-note-arrow {
+		display: block;
+		height: 70px;
+		width: auto;
+		transform: rotate(-10deg);
+	}
+
 	/* 11. Deb's House card */
 	.house-link {
 		display: block;
@@ -227,6 +262,17 @@ import StoryMap from '../components/StoryMap.astro';
 		.table-deb {
 			max-width: 480px;
 			margin: 0 auto;
+		}
+	}
+
+	/* Phones: note and arrow stay above the picture, centered, a bit smaller. */
+	@media (max-width: 600px) {
+		.painting-note-text {
+			font-size: 0.95rem;
+			max-width: 11rem;
+		}
+		.painting-note-arrow {
+			height: 50px;
 		}
 	}
 

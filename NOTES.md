@@ -935,3 +935,62 @@ A running log of what was built and why. Newest at the bottom.
 - `src/pages/index.astro`: the intro photo is now
   `src/assets/images/about/deb_apron.png` (706x1080, tall) instead of
   `aunt_debby.jpg`, with new alt text. Still 200px wide (about 306px tall).
+
+## Home page: still film reels at the window edges
+- `src/components/FilmReel.astro`: two new props.
+  - `animated` (default `true`). `animated={false}` = a still strip: the frames
+    are drawn once (no duplicate set, since nothing loops), class
+    `film-reel--still` turns the animation off. Same black strip, sprocket
+    holes and bars.
+  - `offsetHalfFrame`: adds half a frame of black film (holes included) above
+    the first frame, so its frames sit between a neighbor reel's rows.
+- `src/pages/index.astro`: five columns at 1400px and wider:
+  still reel | moving reel ↓ | intro | moving reel ↑ | still reel.
+  - Far left: `rightReel` reversed; far right: `leftReel` reversed; both offset.
+  - At ≥1400px the home page's `<main>` drops its 1100px cap and side padding
+    so the section spans the window (no `100vw`, which includes the scrollbar
+    and would cause sideways scroll). Columns:
+    `minmax(240px, 1fr) 240px minmax(0, 508px) 240px minmax(240px, 1fr)`;
+    each still reel is 240px and hugs its window edge.
+  - Under 1400px the still reels are `display: none`; the 3-column layout
+    and the under-900px rules are unchanged.
+- Follow-up:
+  - `offsetHalfFrame` now shifts the strip UP half a frame
+    (`margin-top: calc(var(--frame-pitch) / -2)`) instead of adding blank film
+    on top: the first image is cut off at the top edge, no empty black.
+  - Gap between all five columns at ≥1400px is 8px (`column-gap`).
+  - Still reels fill their whole column (no fixed 240px). Inside FilmReel,
+    `.film-reel--still` is a container (`container-type: inline-size`) and the
+    frame width is `100cqw - 44px` (cqw = % of the container's width), so the
+    frames grow and the holes/bars keep their spacing. Still frames load
+    400/800px image files instead of 196/392.
+
+## About page: handwritten note pointing at the painted table
+- `src/layouts/BaseLayout.astro`: new `--font-hand` variable on `:root`, a
+  placeholder handwriting font stack ('Bradley Hand', 'Segoe Print',
+  'Comic Sans MS', cursive: fonts already on most computers, nothing to
+  download). Swap in Deb's handwriting font there later.
+- `src/pages/about.astro`: the table picture is wrapped in `.table-deb-wrap`;
+  above it, `.painting-note` (a centered flex row): the text "the painting this
+  page was designed from :)" (1.1rem, #FFFFFF, rotated 3deg) beside the top
+  of Deb's red arrow (`src/assets/images/shared/arrow-red.png`, 70px tall,
+  rotated -10deg, `alt=""` since it's decorative). It's its own row above the
+  picture, so it never covers it. Under 600px: text 0.95rem, arrow 50px.
+
+## Deb's House page: kitchen chandelier photo
+- `src/pages/about/house.astro`: added `src/assets/images/about/house/chandelier-kitchen.jpg`
+  after the kitties photo, with alt text, using the same `.house-photo` style as
+  the tulips photo (full width up to 720px, centered, rounded corners).
+
+## Just a Moment series: ArtBubble to the Collected Moments print
+- Series pages can now have the same optional `bubble` as installations:
+  `{ bubbleImage, cardImage, text, href }`.
+  - `src/data/series.ts`: the `Series` type has `bubble?: InstallationBubble`
+    (the type is imported from `installations.ts`, so both stay identical).
+  - `src/pages/art/series/[slug].astro`: renders `<ArtBubble />` only when the
+    series has a `bubble`, the same way the installation pages do.
+- `just-a-moment` has a bubble: the Collected Moments print image
+  (`src/assets/images/products/prints/collected-moments.jpg`) for both the circle and
+  the card, text "Order the Collected Moments print", link
+  `/shop/prints#print-collected-moments` (that product already existed in
+  `products.ts`; nothing added there).

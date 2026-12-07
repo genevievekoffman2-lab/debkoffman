@@ -10,6 +10,7 @@
 //   3. set it on the entry:   image: headstonesImg,
 
 import type { ImageMetadata } from 'astro';
+import type { InstallationBubble } from './installations'; // same bubble shape as installations
 import headstoneImg from '../assets/images/series/lady-tulips.png';
 import courageImg from '../assets/images/series/courage-bcard.jpg';
 import breastImg from '../assets/images/series/breasts-arms-800.jpg';
@@ -21,6 +22,11 @@ import oneWayDebbieImg from '../assets/images/series/one-way-or-another/one-way-
 import noOneWayImg from '../assets/images/series/one-way-or-another/no-one-way.jpg';
 import wheelCoverImg from '../assets/images/series/wheel/wheel-blue.jpg';
 import yellowWheelImg from '../assets/images/series/wheel/wheel-yellow.jpg';
+import momentsCover from '../assets/images/series/just-a-moment/moments-cover.jpg';
+import ronnieMomentsImg from '../assets/images/series/just-a-moment/moments-ronnie-400.jpg';
+import reneeMomentsImg from '../assets/images/series/just-a-moment/moments-renee-400.jpg';
+import larryMomentsImg from '../assets/images/series/just-a-moment/moments-larry-400.jpg';
+import collectedMomentsPrintImg from '../assets/images/products/prints/collected-moments.jpg';
 
 /** One photo in a series' photo grid (PhotoGrid). */
 export interface GalleryPhoto {
@@ -51,6 +57,10 @@ export interface Series {
 	introImage?: ImageMetadata;
 	/** Describes the intro photo for screen readers. */
 	introImageAlt?: string;
+	/** Optional floating "art bubble" in the bottom-right corner of the series' page
+	 *  (see src/components/ArtBubble.astro). Same fields as an installation's bubble:
+	 *  { bubbleImage, cardImage, text, href }. */
+	bubble?: InstallationBubble;
 }
 
 export const series: Series[] = [
@@ -122,6 +132,30 @@ export const series: Series[] = [
 	{
 		slug: 'just-a-moment',
 		title: 'Just a Moment',
-		description: '[Placeholder description of the Just a Moment series.]',
+		description: [ 
+			'This cardboard and acrylic piece is a reminder that every moment is precious, interesting, worth feeling, worth knowing.  The  sad, painful, difficult ones as well as the funny, sweet, remarkable moments.',
+			'These are performers at IWOW having their unique moments!',
+		],
+		photos: [
+			{
+				src: larryMomentsImg,
+				alt: 'Larry moments',
+			},
+			{
+				src: reneeMomentsImg,
+				alt: 'Renee moments',
+			},
+			{
+				src: ronnieMomentsImg,
+				alt: 'Ronnie moments'
+			},
+		],
+		image: momentsCover,
+		bubble: {
+			bubbleImage: collectedMomentsPrintImg,
+			cardImage: collectedMomentsPrintImg,
+			text: 'Order the Collected Moments print',
+			href: '/shop/prints#print-collected-moments',
+		},
 	},
 ];

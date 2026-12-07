@@ -8,9 +8,14 @@ import { leftReel, rightReel, getReelImages } from '../data/filmReels';
 ---
 
 <BaseLayout>	 
-	<!-- Reels + intro: walking-feet film reel | intro blurb | film reel.
-	     Reels are hidden under 900px for now. -->
+	<!-- Reels + intro: still reel | moving reel | intro blurb | moving reel | still reel.
+	     Still reels show only at 1400px and wider; all reels hide under 900px. -->
 	<div class="reel-section">
+		<!-- Still reel, far left: rightReel backwards, half a frame lower -->
+		<div class="reel-column reel-column--still reel-column--far-left">
+			<FilmReel images={getReelImages([...rightReel].reverse())} animated={false} offsetHalfFrame />
+		</div>
+
 		<div class="reel-column">
 			<FilmReel images={getReelImages(leftReel)} direction="down" />
 		</div>
@@ -30,6 +35,11 @@ import { leftReel, rightReel, getReelImages } from '../data/filmReels';
 
 		<div class="reel-column">
 			<FilmReel images={getReelImages(rightReel)} direction="up" />
+		</div>
+
+		<!-- Still reel, far right: leftReel backwards, half a frame lower -->
+		<div class="reel-column reel-column--still reel-column--far-right">
+			<FilmReel images={getReelImages([...leftReel].reverse())} animated={false} offsetHalfFrame />
 		</div>
 	</div>
  
@@ -90,6 +100,34 @@ import { leftReel, rightReel, getReelImages } from '../data/filmReels';
 	.reel-section .intro {
 		align-self: center; /* blurb sits in the middle, vertically */
 		margin-bottom: 0;
+	}
+
+	/* Still reels are hidden until there's room for five columns. */
+	.reel-column--still {
+		display: none;
+	}
+
+	/* 1400px and wider: five columns, out to the window edges.
+	   <main> is normally capped at 1100px with 1.5rem side padding; on the home
+	   page only, it drops both, so the section spans the whole window
+	   (without 100vw, which counts the scrollbar and causes sideways scroll).
+	     outer columns: at least 240px, they take any extra width (the still
+	       reels and their frames grow to fill them)
+	     center: up to 508px, its width inside the 1100px main */
+	@media (min-width: 1400px) {
+		:global(main:has(> .reel-section)) {
+			max-width: none;
+			padding-left: 0;
+			padding-right: 0;
+		}
+		.reel-section {
+			grid-template-columns: minmax(240px, 1fr) 240px minmax(0, 508px) 240px minmax(240px, 1fr);
+			column-gap: 8px; /* a thin sliver between strips */
+		}
+		/* Still reels fill their whole column, out to the window edges. */
+		.reel-column--still {
+			display: block;
+		}
 	}
 
 	/* Narrower than 900px: no reels yet, just the blurb at its normal height. */
