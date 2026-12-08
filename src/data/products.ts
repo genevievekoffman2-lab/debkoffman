@@ -314,7 +314,7 @@ export const products: Product[] = [
 		categorySlug: 'books',
 		name: 'The Magic Lamp',
 		price: 16.95,
-		description: '[Description of The Magic Lamp]',
+		description: 'A book about the power of our imagination and the value of all our feelings,',
 		image: theMagicLampImg,
 		imageAlt: 'Cover of The Magic Lamp',
 	},

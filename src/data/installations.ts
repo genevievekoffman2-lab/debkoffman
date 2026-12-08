@@ -34,6 +34,12 @@ import MagicLampGroupImg from '../assets/images/her-art/booths/magic-lamp-group.
 import MakeRoomImg from '../assets/images/her-art/booths/room-for-all-you-need.jpg';
 import MakeRoomPrintImg from '../assets/images/products/prints/make-room-for-what-you-need.jpg';
 import DoorDoorwayImg from '../assets/images/bubbles/door-doorway.jpg';
+import MagicLampLitImg from '../assets/images/installations/magiclamp/lamp-lit.jpeg';
+import MagicLampBookImg from '../assets/images/products/books/the-magic-lamp-cover.jpg'; // same image as the the-magic-lamp book product
+import MagicGroupImg from '../assets/images/installations/magiclamp/magic-group.jpg';
+import MagicDadDebImg from '../assets/images/installations/magiclamp/magic-dad-deb.jpg';
+import MagicKimImg from '../assets/images/installations/magiclamp/magic-kim-72.jpg';
+import MagicDouglas from '../assets/images/installations/magiclamp/magic-douglas-yay-72.jpg';
 
 /** One photo in an entry's gallery. */
 export interface InstallationPhoto {
@@ -60,6 +66,23 @@ export interface InstallationBubble {
 /** What kind of piece this is. */
 export type InstallationKind = 'booth' | 'installation' | 'event';
 
+/** One photo in a PhotoGallery (src/components/PhotoGallery.astro). */
+export interface PhotoGalleryPhoto {
+	/** The imported image. Optional: without it, a dashed "[Photo]" placeholder box shows. */
+	image?: ImageMetadata;
+	/** Describes the photo for screen readers. */
+	alt: string;
+	/** Optional small text under the photo (also shown in the overlay). */
+	caption?: string;
+}
+
+/** A small photo gallery with intro text (src/components/PhotoGallery.astro). */
+export interface PhotoGalleryData {
+	/** Intro text above the photos: one string, or an array of strings (one per paragraph). */
+	description?: string | string[];
+	photos: PhotoGalleryPhoto[];
+}
+
 export interface Installation {
 	/** URL-friendly id: lowercase, words joined by dashes. Becomes /art/installations/<slug>. */
 	slug: string;
@@ -77,6 +100,13 @@ export interface Installation {
 	photos?: InstallationPhoto[];
 	/** Optional floating "art bubble" in the bottom-right corner of the entry's page. */
 	bubble?: InstallationBubble;
+	/** Optional YouTube video, shown below the description (see
+	 *  src/components/YouTubeEmbed.astro). Same shape as a series' video:
+	 *  youtubeId is the part after "v=" in the YouTube link; title describes the
+	 *  video for screen readers. */
+	video?: { youtubeId: string; title: string };
+	/** Optional photo gallery with intro text, shown below the video. */
+	gallery?: PhotoGalleryData;
 }
 
 export const installations: Installation[] = [
@@ -84,9 +114,32 @@ export const installations: Installation[] = [
 		slug: 'magic-lamp-book-launch',
 		title: 'Magic Lamp Book Launch',
 		kind: 'event',
-		description: '[Placeholder description of the Magic Lamp Book Launch.]',
+		description: [  
+			'The Magic Lamp, a book about the power of our imagination and the value of all our feelings, written and illustrated by Deb Koffman.  Published by Bellastoria Press.',
+			'This is a video of Deb Koffman reading the book',
+		],
 		image: MagicLampGroupImg,
-		imageAlt: 'A group of people at the Magic Lamp book launch',
+		imageAlt: 'A group of friends at the Magic Lamp book launch',
+		video: {
+			youtubeId: 'FuFxJ51NS-g',
+			title: 'The Magic Lamp – Deb Koffman',
+		},
+		bubble: {
+			bubbleImage: MagicLampLitImg, // Deb's lit lamp drawing in the round bubble; the book cover shows in the card
+			cardImage: MagicLampBookImg,
+			text: 'Order The Magic Lamp book',
+			href: '/shop/books#the-magic-lamp',
+		},
+		// Placeholders: add `image: someImport` to a photo to replace its "[Photo]" box.
+		gallery: {
+			description: 'Deb Koffmans Book Launch was in 2015 at her Artspace in Housatonic Massachusetts.  With a delightful line up of characters from the book!!!',
+			photos: [
+				{ image: MagicDadDebImg, alt: 'Deb and her father, Richard' },
+				{ image: MagicDouglas, alt: 'Douglas Magic'},
+				{ image: MagicGroupImg, alt: 'Group Photo' },
+				{ image: MagicKimImg, alt: 'Kim Magic'  }, 
+			],
+		},
 	},
 	{
 		slug: 'sing-your-heart-out-booth',
@@ -106,7 +159,11 @@ export const installations: Installation[] = [
 		slug: 'signs-of-well-being',
 		title: 'Signs of Well-Being Installation',
 		kind: 'installation',
-		description: 'I need to hear, and see words that encourage my well-being, lift my spirits and open my heart.  These do that for me. I made them big so they would fill the space around me and I could hear them LOUD AND CLEAR. There are other words I hear (inside and outside myself) that aren’t so encouraging.  I know they only encourage suffering because  they deaden me, make me feel depressed, anxious, worthless, ‘stupid’.   I don’t need to hear them any bigger or louder, but I do find it useful to feel, and see the difference between them. The interesting thing is that I have a choice which words to pay attention to.  There are people and places and voices that support my well-being.  It seems  essential to surround myself with those voices. You can order this print as a reminder for your well-being.',
+		description: [ 
+			'I need to hear, and see words that encourage my well-being, lift my spirits and open my heart.  These do that for me. I made them big so they would fill the space around me and I could hear them LOUD AND CLEAR.',
+			'There are other words I hear (inside and outside myself) that aren’t so encouraging.  I know they only encourage suffering because  they deaden me, make me feel depressed, anxious, worthless, ‘stupid’.   I don’t need to hear them any bigger or louder, but I do find it useful to feel, and see the difference between them.',
+			'The interesting thing is that I have a choice which words to pay attention to.  There are people and places and voices that support my well-being.  It seems  essential to surround myself with those voices. You can order this print as a reminder for your well-being.',
+		],
 		image: SignsImg,
 		imageAlt: 'Debs Signs of well being',
 		bubble: {

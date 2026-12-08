@@ -1153,3 +1153,51 @@ A running log of what was built and why. Newest at the bottom.
 - Known overlap: on windows ~768–1050px wide, the bubble's left edge sits over
   the right edge of the 900px video (where YouTube's fullscreen button is) when
   the video's bottom is scrolled to the bottom of the window.
+
+## Magic Lamp Book Launch: YouTube video
+- `src/data/installations.ts`: optional `video?: { youtubeId, title }` on
+  `Installation` (same shape as on `Series`), set on magic-lamp-book-launch
+  (`FuFxJ51NS-g`, "The Magic Lamp – Deb Koffman").
+- `src/pages/art/installations/[slug].astro`: renders `<YouTubeEmbed>` below
+  the description when the entry has a `video`, same as series pages.
+- There was no "[Video goes here]" placeholder to replace. The
+  "[Photos go here]" placeholder still shows below the video because Magic
+  Lamp has no photos yet.
+
+## Magic Lamp Book Launch: art bubble linking to The Magic Lamp book
+- `src/data/installations.ts`: magic-lamp-book-launch gets a `bubble`. Image:
+  `products/books/the-magic-lamp-cover.jpg` (the `the-magic-lamp` product's
+  cover). Text: "Order The Magic Lamp book". Link: `/shop/books#the-magic-lamp`.
+  `installations/[slug].astro` already renders `<ArtBubble>` for any entry with
+  a `bubble`, so the page didn't change.
+- Same known overlap as Love Your Body: on windows ~768–1050px wide, the bubble
+  can sit over the right edge of the 900px video.
+- Update: the round bubble now shows Deb's lit lamp drawing
+  (`src/assets/images/installations/magiclamp/lamp-lit.jpeg`). The card that
+  opens still shows the book cover (`cardImage`).
+
+## Magic Lamp Book Launch: photo gallery (placeholders)
+- `src/data/installations.ts`: new types `PhotoGalleryPhoto`
+  (`{ image?, alt, caption? }`) and `PhotoGalleryData`
+  (`{ description?, photos }`), plus an optional `gallery?` on `Installation`.
+  Magic Lamp has a placeholder description and 6 placeholder photos (no image,
+  alt "[Photo description]", caption "[Caption]").
+- New `src/components/PhotoGallery.astro`: intro paragraphs, then a CSS grid of
+  square photos (`aspect-ratio: 1 / 1` + `object-fit: cover`, which fills the
+  square by cropping the edges) with small captions underneath. 3 columns, then
+  2 under 900px, then 1 under 600px.
+  - A photo with an image is a button with `data-lightbox-src/-alt/-caption`, so
+    clicking it opens the existing `Lightbox` (full size, uncropped, with the
+    caption; ×, Escape or a click outside closes it). Large copies come from
+    `lightboxSrc()`.
+  - A photo without an image is a dashed "[Photo]" box (`role="img"` + its alt,
+    so screen readers still announce it). It isn't clickable.
+- `src/pages/art/installations/[slug].astro`: renders `<PhotoGallery>` below
+  the video when the entry has a `gallery`.
+- The older "[Photos go here]" placeholder (from the `photos` field) still shows
+  below the gallery, since Magic Lamp has no `photos`.
+- Update: `PhotoGallery` is now 2 columns (4 photos = a 2×2 grid), 1 on phones,
+  and at most 760px wide so the squares aren't huge. Magic Lamp has 4 real photos.
+- `installations/[slug].astro`: the "[Photos go here]" placeholder only shows on
+  entries with no `photos` and no `gallery`, so it's gone from Magic Lamp. It
+  still shows on Signs of Well-Being, which has neither.

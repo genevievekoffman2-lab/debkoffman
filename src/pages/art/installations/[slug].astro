@@ -6,6 +6,8 @@ import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ArtBubble from '../../../components/ArtBubble.astro';
+import YouTubeEmbed from '../../../components/YouTubeEmbed.astro';
+import PhotoGallery from '../../../components/PhotoGallery.astro';
 import { installations, type Installation } from '../../../data/installations';
 
 export const getStaticPaths = (() => {
@@ -30,6 +32,12 @@ const paragraphs = Array.isArray(item.description) ? item.description : [item.de
 		<h1>{item.title}</h1>
 		{paragraphs.map((text) => <p class="description">{text}</p>)}
 
+		{/* YouTube video below the description, only on entries that have one (installations.ts "video"). */}
+		{item.video && <YouTubeEmbed videoId={item.video.youtubeId} title={item.video.title} />}
+
+		{/* Photo gallery with intro text below the video, only on entries that have one (installations.ts "gallery"). */}
+		{item.gallery && <PhotoGallery description={item.gallery.description} photos={item.gallery.photos} />}
+
 		{
 			item.photos && item.photos.length > 0 ? (
 				<ul class="gallery">
@@ -47,7 +55,8 @@ const paragraphs = Array.isArray(item.description) ? item.description : [item.de
 						</li>
 					))}
 				</ul>
-			) : (
+			) : item.gallery ? null : (
+				/* Placeholder only on entries with no photos and no gallery. */
 				<div class="placeholder media">[Photos go here]</div>
 			)
 		} 

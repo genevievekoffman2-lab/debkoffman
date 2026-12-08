@@ -1,0 +1,169 @@
+---
+// PhotoGallery.astro
+// A small photo gallery: intro text, then a grid of square photos with
+// captions. Clicking a photo opens it full size, uncropped, with its caption,
+// in the shared overlay (src/components/Lightbox.astro), which closes with ×,
+// Escape, or a click outside the photo.
+//
+// Usage (on any page):
+//   import PhotoGallery from '../components/PhotoGallery.astro';
+//   <PhotoGallery
+//     description="Intro text"            (or a list: one string per paragraph)
+//     photos={[{ image: someImport, alt: 'What the photo shows', caption: 'Small text' }, ...]}
+//   />
+//
+// Columns: 2 (4 photos make a 2×2 grid), 1 on phones (under 600px).
+// A photo with no image yet shows a dashed "[Photo]" placeholder box instead
+// (not clickable, since there's nothing to enlarge).
+import { Image } from 'astro:assets';
+import Lightbox from './Lightbox.astro';
+import { lightboxSrc } from '../lib/lightbox';
+import type { PhotoGalleryData } from '../data/installations';
+
+type Props = PhotoGalleryData;
+
+const { description, photos } = Astro.props;
+
+// description can be missing, one string, or a list of paragraphs; make it always a list.
+const paragraphs = description === undefined ? [] : Array.isArray(description) ? description : [description];
+
+// For each photo that has an image, also get the URL of a large version for the overlay.
+const items = await Promise.all(
+	photos.map(async (p) => ({ ...p, full: p.image ? await lightboxSrc(p.image) : undefined })),
+);
+---
+
+<section class="photo-gallery">
+	{paragraphs.length > 0 && <div class="photo-gallery-text">{paragraphs.map((text) => <p>{text}</p>)}</div>}
+
+	<ul class="photo-gallery-grid">
+		{
+			items.map((p) => (
+				<li>
+					<figure>
+						{p.image ? (
+							<button
+								type="button"
+								class="photo-gallery-tile"
+								data-lightbox-src={p.full}
+								data-lightbox-alt={p.alt}
+								data-lightbox-caption={p.caption}
+								aria-haspopup="dialog"
+								aria-label={`Enlarge: ${p.alt}`}
+							>
+								<Image
+									src={p.image}
+									alt={p.alt}
+									widths={[300, 600]}
+									sizes="(max-width: 599.98px) 100vw, 370px"
+									class="photo-gallery-image"
+								/>
+							</button>
+						) : (
+							<div class="photo-gallery-placeholder" role="img" aria-label={p.alt}>
+								[Photo]
+							</div>
+						)}
+						{p.caption && <figcaption>{p.caption}</figcaption>}
+					</figure>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<Lightbox />
+
+<style>
+	.photo-gallery {
+		max-width: 760px; /* two photos of ~370px side by side */
+		margin: 0 auto 2.5rem;
+	}
+	.photo-gallery-text {
+		max-width: 65ch;
+		margin: 0 auto 1.5rem;
+	}
+	.photo-gallery-text p {
+		margin: 0 0 1em;
+	}
+	.photo-gallery-text p:last-child {
+		margin-bottom: 0;
+	}
+
+	/* 2 equal columns; 1 on phones (below). */
+	.photo-gallery-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	figure {
+		margin: 0;
+	}
+
+	/* The photo's button: no button look, just the photo, square. */
+	.photo-gallery-tile {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1 / 1;
+		padding: 0;
+		border: 0;
+		background: none;
+		overflow: hidden; /* keeps the hover zoom inside the square */
+		cursor: zoom-in;
+	}
+	.photo-gallery-image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover; /* fill the square, cropping the edges (the overlay shows it whole) */
+		transition:
+			transform 0.3s ease,
+			filter 0.3s ease;
+	}
+	/* Same subtle hover as the other photo tiles on the site. */
+	.photo-gallery-tile:hover .photo-gallery-image,
+	.photo-gallery-tile:focus-visible .photo-gallery-image {
+		transform: scale(1.05);
+		filter: brightness(1.08);
+	}
+	.photo-gallery-tile:focus-visible {
+		outline: 3px solid var(--ink);
+		outline-offset: 3px;
+	}
+
+	/* No image yet: a dashed square labeled [Photo]. */
+	.photo-gallery-placeholder {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 1 / 1;
+		border: 2px dashed #c9c1b3;
+		border-radius: 8px;
+		color: #8a8273;
+	}
+
+	figcaption {
+		margin-top: 0.5rem;
+		font-size: 0.875rem;
+		color: #5a5347;
+	}
+
+	/* Phones: 1 column. */
+	@media (max-width: 599.98px) {
+		.photo-gallery-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.photo-gallery-image {
+			transition: none;
+		}
+		.photo-gallery-tile:hover .photo-gallery-image,
+		.photo-gallery-tile:focus-visible .photo-gallery-image {
+			transform: none;
+		}
+	}
+</style>
