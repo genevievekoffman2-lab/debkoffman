@@ -1028,3 +1028,46 @@ A running log of what was built and why. Newest at the bottom.
   `sr-only` (hidden on screen, read by screen readers), and `<Graveyard />`
   replaces the photo grid / placeholder. The description stays above it.
 - `headstones-750.jpg` (Deb's drawing of nine headstones) is unused for now.
+
+## Headstones: art bubble linking to the print
+- `src/data/series.ts`: the `headstones` entry gets a `bubble` (same field
+  Just a Moment uses): image `series/headstones/headstones-print.jpg` (the
+  `print-headstones` product's image), text "Order the Headstones print",
+  link `/shop/prints#print-headstones`.
+- The problem: the bubble is pinned (`position: fixed`) to the window's
+  bottom-right corner, and "She lived in her own world" fills the photo's
+  bottom-right corner, so the headstone scrolls right under it.
+- `src/pages/art/series/[slug].astro`: a script that runs on Headstones only.
+  On scroll/resize it checks whether the bubble's usual spot would touch a
+  headstone. If it would, the script sets the bubble's `bottom` so it sits 12px
+  above that headstone (or 12px below it if there's no room above). Otherwise
+  it puts the bubble back where it was. ArtBubble's own CSS is untouched.
+  - `requestAnimationFrame`: runs a function just before the browser's next
+    repaint. It's used here so the check runs at most once per frame while
+    scrolling.
+- Overlay vs. bubble: the Lightbox is a `<dialog>` opened with `showModal()`,
+  which puts it in the browser's "top layer", above every z-index. So it always
+  covers the bubble, and the page behind it can't be clicked.
+  `src/components/ArtBubble.astro`: Escape now leaves the bubble's card alone
+  while a `<dialog>` is open, so Escape only closes the overlay.
+
+## Headstones: page text over the top of the graveyard photo
+- `src/components/Graveyard.astro` now takes a `<slot />`. A slot is a spot in a
+  component where the page can put its own content. The page puts the title and
+  description there, and the component adds "Click a headstone to read it.".
+  - Structure: `.graveyard` (full width) holds `.graveyard-text` and
+    `.graveyard-stage`. The stage is the photo plus the buttons, so the
+    headstones' % boxes are still measured from the photo alone.
+- 1000px and wider: the text is `position: absolute` over the top of the photo.
+  It's white (#FFFFFF) with a soft dark text-shadow, and has
+  `pointer-events: none` so clicks pass through it. Sizes are in `vw`
+  (1vw = 1% of the window width). The photo's height is 66.5vw, so its top 22%
+  is 14.6vw, and the text (about 12vw tall) always fits in it. `min()` caps the
+  sizes on very wide screens. Checked with screenshots at 1000, 1440 and 1920px:
+  the text ends well above the highest headstones (25%).
+- Under 1000px: the text goes back above the photo in normal dark text. Overlay
+  text that fit here would be smaller than ~12px.
+- `src/pages/art/series/[slug].astro`: on Headstones, the `<h1>` and description
+  go inside `<Graveyard>`, and the title is visible again (the `.sr-only` style
+  is gone). Other series are unchanged.
+- The full description fits, so it isn't shortened.

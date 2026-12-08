@@ -221,8 +221,10 @@ const cardId = `art-bubble-card-${Math.random().toString(36).slice(2, 8)}`;
 		toggle.addEventListener('click', () => setOpen(card.hidden));
 
 		// Escape closes the card and puts keyboard focus back on the bubble.
+		// Not while an overlay (an open <dialog>, like the Lightbox) is up: that
+		// Escape belongs to the overlay, and the bubble stays as it was behind it.
 		document.addEventListener('keydown', (e) => {
-			if (e.key === 'Escape' && !card.hidden) {
+			if (e.key === 'Escape' && !card.hidden && !document.querySelector('dialog[open]')) {
 				setOpen(false);
 				toggle.focus();
 			}

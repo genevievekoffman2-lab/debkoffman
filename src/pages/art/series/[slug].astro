@@ -38,10 +38,11 @@ const isHeadstones = s.slug === 'headstones';
 
 <BaseLayout title={s.title}>
 	<article class="series-page">
-		{/* On Headstones the title is for screen readers only (sr-only); the graveyard speaks for itself. */}
-		<h1 class:list={{ 'sr-only': isHeadstones }}>{s.title}</h1>
+		{/* On Headstones the title and description go inside <Graveyard> (below),
+		    which shows them over the top of the photo. */}
+		{!isHeadstones && <h1>{s.title}</h1>}
 		{
-			s.introImage ? (
+			isHeadstones ? null : s.introImage ? (
 				<div class="intro">
 					<div class="description">{paragraphs.map((text) => <p>{text}</p>)}</div>
 					{/* A button so it can be clicked (or reached with Tab + Enter) to open the lightbox. */}
@@ -70,7 +71,10 @@ const isHeadstones = s.slug === 'headstones';
 
 		{
 			isHeadstones ? (
-				<Graveyard />
+				<Graveyard>
+					<h1>{s.title}</h1>
+					<div class="description">{paragraphs.map((text) => <p>{text}</p>)}</div>
+				</Graveyard>
 			) : s.photos && s.photos.length > 0 ? (
 				<PhotoGrid photos={s.photos} />
 			) : (
@@ -90,7 +94,73 @@ const isHeadstones = s.slug === 'headstones';
 			href={s.bubble.href}
 		/>
 	)}
+
+	{/* Headstones only: keep the bubble off the clickable headstones (see the script). */}
+	{isHeadstones && s.bubble && <div data-bubble-avoid-headstones hidden />}
 </BaseLayout>
+
+<script>
+	// Headstones page only (the marker div above is only rendered there).
+	// The bubble is pinned to the window's bottom-right corner, and the
+	// "She lived in her own world" headstone sits in the photo's bottom-right
+	// corner, so as the page scrolls the headstone passes under the bubble.
+	// Whenever they would touch, lift the bubble to just above the headstone
+	// (or, if there's no room above, just below it). Otherwise it goes back to
+	// its usual spot. Only the bubble's `bottom` changes; ArtBubble is untouched.
+	if (document.querySelector('[data-bubble-avoid-headstones]')) {
+		const bubble = document.querySelector<HTMLElement>('.art-bubble');
+		const stones = [...document.querySelectorAll<HTMLElement>('.graveyard .headstone')];
+		const GAP = 12; // px of space kept between the bubble and a headstone
+
+		const place = () => {
+			if (!bubble) return;
+			bubble.style.bottom = ''; // back to ArtBubble's own spot (1.5rem)
+			const size = bubble.offsetHeight; // 64px; 0 on phones, where it's hidden
+			if (!size) return;
+
+			// Where the bubble sits in its usual spot (offsetHeight and these
+			// numbers ignore its pop-in scale animation, so they're steady).
+			const style = getComputedStyle(bubble);
+			const viewW = document.documentElement.clientWidth;
+			const viewH = document.documentElement.clientHeight;
+			const right = viewW - parseFloat(style.right);
+			const left = right - bubble.offsetWidth;
+			const bottom = viewH - parseFloat(style.bottom);
+			const top = bottom - size;
+
+			for (const stone of stones) {
+				const r = stone.getBoundingClientRect();
+				const overlaps =
+					r.left < right + GAP && r.right > left - GAP && r.top < bottom + GAP && r.bottom > top - GAP;
+				if (!overlaps) continue;
+
+				if (r.top - GAP - size >= GAP) {
+					// Room above the headstone: sit just above it.
+					bubble.style.bottom = `${viewH - r.top + GAP}px`;
+				} else if (viewH - r.bottom - GAP - size >= GAP) {
+					// Headstone is near the top of the window: sit just below it.
+					bubble.style.bottom = `${viewH - r.bottom - GAP - size}px`;
+				}
+				return;
+			}
+		};
+
+		// Re-check on scroll and resize, at most once per frame (requestAnimationFrame).
+		let queued = false;
+		const queue = () => {
+			if (queued) return;
+			queued = true;
+			requestAnimationFrame(() => {
+				queued = false;
+				place();
+			});
+		};
+		window.addEventListener('scroll', queue, { passive: true });
+		window.addEventListener('resize', queue);
+		window.addEventListener('load', place);
+		place();
+	}
+</script>
 
 <style>
 	.series-page {
@@ -100,18 +170,6 @@ const isHeadstones = s.slug === 'headstones';
 	}
 	h1 {
 		margin: 1rem 0 0.5rem;
-	}
-	/* Hidden on screen but still read by screen readers (a standard pattern). */
-	.sr-only {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		margin: -1px;
-		overflow: hidden;
-		clip: rect(0, 0, 0, 0);
-		white-space: nowrap;
-		border: 0;
 	}
 	.description {
 		max-width: 65ch;

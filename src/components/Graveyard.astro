@@ -6,8 +6,9 @@
 //
 // The headstones (text, click box, close-up file name) live in src/data/headstones.ts.
 //
-// Usage (on the Headstones series page):
-//   <Graveyard />
+// Usage (on the Headstones series page): put the page's title and description
+// inside; they're shown over the top of the photo (above it on narrow screens).
+//   <Graveyard><h1>Headstones</h1><div class="description">…</div></Graveyard>
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Lightbox from './Lightbox.astro';
@@ -36,49 +37,116 @@ const stones = await Promise.all(
 );
 ---
 
-<p class="graveyard-hint">Click a headstone to read it.</p>
-
-<!-- The photo and the buttons share this box. The box is exactly the photo's
-     size (the photo is full width, height auto), so a button placed at, say,
-     left: 14.4% always lands 14.4% of the way across the photo. -->
 <div class="graveyard">
-	<Image
-		src={graveyard}
-		alt="A snowy graveyard at sunset with five of Deb's colorful painted headstones standing among the real gray ones"
-		widths={[600, 900, 1200]}
-		sizes="100vw"
-		class="graveyard-photo"
-	/>
-	{
-		stones.map((h) => (
-			<button
-				type="button"
-				class="headstone"
-				style={`left: ${h.box.left}%; top: ${h.box.top}%; width: ${h.box.width}%; height: ${h.box.height}%;`}
-				aria-label={h.text}
-				aria-haspopup="dialog"
-				data-lightbox-src={h.full}
-				data-lightbox-alt="Close-up of Deb's painted headstone"
-				data-lightbox-caption={h.text}
-			/>
-		))
-	}
+	<!-- The page's text (whatever the page puts inside <Graveyard>…</Graveyard>,
+	     i.e. the title and description) plus the hint. On wide screens it sits
+	     over the top of the photo, in the dark trees; on narrow ones, above it. -->
+	<div class="graveyard-text">
+		<slot />
+		<p class="graveyard-hint">Click a headstone to read it.</p>
+	</div>
+
+	<!-- The photo and the buttons share this box. The box is exactly the photo's
+	     size (the photo is full width, height auto), so a button placed at, say,
+	     left: 14.4% always lands 14.4% of the way across the photo. -->
+	<div class="graveyard-stage">
+		<Image
+			src={graveyard}
+			alt="A snowy graveyard at sunset with five of Deb's colorful painted headstones standing among the real gray ones"
+			widths={[600, 900, 1200]}
+			sizes="100vw"
+			class="graveyard-photo"
+		/>
+		{
+			stones.map((h) => (
+				<button
+					type="button"
+					class="headstone"
+					style={`left: ${h.box.left}%; top: ${h.box.top}%; width: ${h.box.width}%; height: ${h.box.height}%;`}
+					aria-label={h.text}
+					aria-haspopup="dialog"
+					data-lightbox-src={h.full}
+					data-lightbox-alt="Close-up of Deb's painted headstone"
+					data-lightbox-caption={h.text}
+				/>
+			))
+		}
+	</div>
 </div>
 
 <Lightbox />
 
 <style>
+	/* Full bleed (edge to edge, same trick as PhotoGrid): 100vw wide, pulled left
+	   so its left edge sits on the window's left edge. */
+	.graveyard {
+		position: relative; /* the text overlay is placed against this box */
+		width: 100vw;
+		margin: 0 0 2rem calc(50% - 50vw);
+	}
+	.graveyard-stage {
+		position: relative; /* the buttons are placed against this box (= the photo) */
+	}
+
+	/* ---- The text ----
+	   The slotted title and description are written in the page, so their
+	   styles are reached with :global() (Astro scopes styles to the file that
+	   writes the element).
+
+	   Narrow screens (the default): above the photo, normal dark text,
+	   looking the same as before. */
+	.graveyard-text {
+		padding: 0 1.5rem;
+	}
 	.graveyard-hint {
 		margin: 0 0 1rem;
 		font-style: italic;
 	}
 
-	/* Full bleed (edge to edge, same trick as PhotoGrid): 100vw wide, pulled left
-	   so its left edge sits on the window's left edge. */
-	.graveyard {
-		position: relative; /* the buttons are placed against this box */
-		width: 100vw;
-		margin: 0 0 2rem calc(50% - 50vw);
+	/* Wide screens: over the top of the photo, in the dark trees.
+	   The photo is full width and 798/1200 = 66.5% as tall as it is wide, so its
+	   top 22% is 14.6vw tall (1vw = 1% of the window's width). All sizes below are
+	   in vw, so the text grows and shrinks WITH the photo and always fits in that
+	   band (about 12vw tall in total, leaving room to spare above the highest
+	   headstones at 25%). The min() caps only make text smaller on very wide
+	   screens, so it still fits. Below 1000px the text would drop under ~12px,
+	   so it goes above the photo there instead. */
+	@media (min-width: 1000px) {
+		/* Nothing sits above the photo here, so pull it up over <main>'s 1.5rem
+		   top padding (BaseLayout.astro): the photo's top touches the header. */
+		.graveyard {
+			margin-top: -1.5rem;
+		}
+		.graveyard-text {
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: 1;
+			padding: 1.2vw 10vw 0;
+			color: #ffffff;
+			text-shadow:
+				0 1px 3px rgba(0, 0, 0, 0.85),
+				0 0 12px rgba(0, 0, 0, 0.6);
+			/* Clicks pass straight through the text to whatever is under it, so it
+			   can never block a headstone. */
+			pointer-events: none;
+		}
+		.graveyard-text :global(h1) {
+			margin: 0 0 0.5vw;
+			font-size: min(2.6vw, 2.75rem);
+			line-height: 1.1;
+		}
+		.graveyard-text :global(.description) {
+			max-width: none;
+			margin: 0 0 0.5vw;
+			font-size: min(1.3vw, 1.35rem);
+			line-height: 1.4;
+		}
+		.graveyard-hint {
+			margin: 0;
+			font-size: min(1vw, 1rem);
+		}
 	}
 	.graveyard-photo {
 		display: block;

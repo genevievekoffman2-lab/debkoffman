@@ -27,6 +27,7 @@ import ronnieMomentsImg from '../assets/images/series/just-a-moment/moments-ronn
 import reneeMomentsImg from '../assets/images/series/just-a-moment/moments-renee-400.jpg';
 import larryMomentsImg from '../assets/images/series/just-a-moment/moments-larry-400.jpg';
 import collectedMomentsPrintImg from '../assets/images/products/prints/collected-moments.jpg';
+import headstonesPrintImg from '../assets/images/series/headstones/headstones-print.jpg'; // same image as the print-headstones product
 
 /** One photo in a series' photo grid (PhotoGrid). */
 export interface GalleryPhoto {
@@ -66,9 +67,15 @@ export interface Series {
 export const series: Series[] = [
 	{
 		slug: 'headstones',
-		title: 'Headstones',
+		title: '',
 		description: 'I have often thought about death and how I want to live my life.   What really matters?  What nourishes my heart and soul?  This series made me laugh, and some of the headstones touched my heart.  They are made of cardboard, and the ones placed in the graveyard are photoshopped in.',
 		image: headstoneImg,
+		bubble: {
+			bubbleImage: headstonesPrintImg,
+			cardImage: headstonesPrintImg,
+			text: 'Order the Headstones print',
+			href: '/shop/prints#print-headstones',
+		},
 	},
 	{
 		slug: 'food-for-the-soul',

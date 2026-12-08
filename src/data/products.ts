@@ -34,7 +34,7 @@ import makeRoomForAllYouNeedImg from '../assets/images/products/prints/make-room
 import collectedMomentsImg from '../assets/images/products/prints/collected-moments.jpg';
 import originalSoulSupportImg from '../assets/images/products/soul-support/soul-support-cover.jpg';
 import extraSoulSupportImg from '../assets/images/products/soul-support/extra-cover.jpg';
-
+import headStonesImg from '../assets/images/series/headstones/headstones-print.jpg';
 /** One label/value row shown in the overlay, e.g. { label: 'Size', value: '3 × 8 in' }. */
 export interface ProductSpec {
 	label: string;
@@ -383,12 +383,16 @@ export const products: Product[] = [
 		id: 'print-headstones',
 		categorySlug: 'prints',
 		name: 'Headstones',
-		price: 40,
-		description: '[Placeholder description of this print.]',
+		price: 18,
+		description: 'Considering what I want on my headstone makes me consider what’s really important in my life.',
+		image: headStonesImg,
+		imageAlt: 'Headstones Print',
 		specs: [
-			{ label: 'Size', value: '[Print size]' },
+			{ label: 'Size', value: '8.5×11' },
 		],
 	},
+	
+	
 	{
 		id: 'print-2-paths',
 		categorySlug: 'prints',
