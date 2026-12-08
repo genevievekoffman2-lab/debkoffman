@@ -28,6 +28,7 @@ import reneeMomentsImg from '../assets/images/series/just-a-moment/moments-renee
 import larryMomentsImg from '../assets/images/series/just-a-moment/moments-larry-400.jpg';
 import collectedMomentsPrintImg from '../assets/images/products/prints/collected-moments.jpg';
 import headstonesPrintImg from '../assets/images/series/headstones/headstones-print.jpg'; // same image as the print-headstones product
+import stackedBoxes from '../assets/images/series/food-for-soul/stacked-boxes.jpg';
 
 /** One photo in a series' photo grid (PhotoGrid). */
 export interface GalleryPhoto {
@@ -62,12 +63,16 @@ export interface Series {
 	 *  (see src/components/ArtBubble.astro). Same fields as an installation's bubble:
 	 *  { bubbleImage, cardImage, text, href }. */
 	bubble?: InstallationBubble;
+	/** Optional list of product ids (from src/data/products.ts), in the order to
+	 *  show them. Shown as "Find these in the shop" text links on the series'
+	 *  page (for now, only on Food for the Soul). A wrong id stops the build. */
+	relatedProducts?: string[];
 }
 
 export const series: Series[] = [
 	{
 		slug: 'headstones',
-		title: '',
+		title: 'Headstones',
 		description: 'I have often thought about death and how I want to live my life.   What really matters?  What nourishes my heart and soul?  This series made me laugh, and some of the headstones touched my heart.  They are made of cardboard, and the ones placed in the graveyard are photoshopped in.',
 		image: headstoneImg,
 		bubble: {
@@ -80,8 +85,23 @@ export const series: Series[] = [
 	{
 		slug: 'food-for-the-soul',
 		title: 'Food for the Soul',
-		description: '[Placeholder description of the Food for the Soul series.]',
-		image: courageImg,
+		description: [
+			'I often see the world…people, places, situations, filled with anger, violence, resentment, fear.  I noticed that as I was seeing and hearing these qualities I was influenced by them, and becoming angry, resentful, afraid.',
+			'I was feeling more and more depressed with this view and thought “wow, this isn’t working”, so my artist self kicked in…',
+			'I wondered what the world be like if it were filled with joy and love and kindness and patience.',
+			'I imagined that as I observed these qualities, I would be nourished by them.   And as I was nourished by them, I would become more joyful, loving, kind and patient.',
+			'The practice of filling my life, body and mind with what feeds my soul seems a useful and good thing for me and for the world I live in.',
+			'I can fill myself with anger, worry, fear, judgments or I can choose humor, humility, respect, love. What I fill my mind, my body, my life with is my choice.',
+			'There are several prints that offer instant joy and clarity!'
+		],
+		image: stackedBoxes,
+		relatedProducts: [
+			'print-instant-clarity',
+			'print-instant-compassion',
+			'print-instant-joy',
+			'print-instant-courage',
+			'print-food-for-the-soul',
+		],
 	},
 	{
 		slug: 'wheel',

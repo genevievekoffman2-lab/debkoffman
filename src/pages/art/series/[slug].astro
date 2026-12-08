@@ -10,8 +10,12 @@ import PhotoGrid from '../../../components/PhotoGrid.astro';
 import Lightbox from '../../../components/Lightbox.astro';
 import ArtBubble from '../../../components/ArtBubble.astro';
 import Graveyard from '../../../components/Graveyard.astro';
+import FoodForTheSoul from '../../../components/FoodForTheSoul.astro';
 import { lightboxSrc } from '../../../lib/lightbox';
 import { series, type Series } from '../../../data/series';
+import { products } from '../../../data/products';
+// Shown beside the Food for the Soul shop links.
+import stackedBoxesImg from '../../../assets/images/series/food-for-soul/stacked-boxes.jpg';
 
 export const getStaticPaths = (() => {
 	return series.map((s) => ({
@@ -34,15 +38,30 @@ const introFull = s.introImage ? await lightboxSrc(s.introImage) : undefined;
 
 // Headstones has its own clickable graveyard instead of a photo grid.
 const isHeadstones = s.slug === 'headstones';
+// Food for the Soul has its own two-column layout (sticky photo + text).
+const isFoodForTheSoul = s.slug === 'food-for-the-soul';
+// Both put the title and description inside their own component instead of up top.
+const hasOwnLayout = isHeadstones || isFoodForTheSoul;
+
+// The products listed in relatedProducts (ids from products.ts), in that order.
+// A wrong id stops the build with an error, so a broken link can't slip through.
+const related = (s.relatedProducts ?? []).map((id) => {
+	const product = products.find((p) => p.id === id);
+	if (!product) {
+		throw new Error(`series.ts: relatedProducts id "${id}" (series "${s.slug}") is not in products.ts`);
+	}
+	return product;
+});
 ---
 
 <BaseLayout title={s.title}>
 	<article class="series-page">
-		{/* On Headstones the title and description go inside <Graveyard> (below),
+		{/* On Headstones and Food for the Soul the title and description go inside
+		    their own component (below). On Headstones (<Graveyard>), they're
 		    which shows them over the top of the photo. */}
-		{!isHeadstones && <h1>{s.title}</h1>}
+		{!hasOwnLayout && <h1>{s.title}</h1>}
 		{
-			isHeadstones ? null : s.introImage ? (
+			hasOwnLayout ? null : s.introImage ? (
 				<div class="intro">
 					<div class="description">{paragraphs.map((text) => <p>{text}</p>)}</div>
 					{/* A button so it can be clicked (or reached with Tab + Enter) to open the lightbox. */}
@@ -75,6 +94,34 @@ const isHeadstones = s.slug === 'headstones';
 					<h1>{s.title}</h1>
 					<div class="description">{paragraphs.map((text) => <p>{text}</p>)}</div>
 				</Graveyard>
+			) : isFoodForTheSoul ? (
+				<FoodForTheSoul>
+					<h1>{s.title}</h1>
+					<div class="description">{paragraphs.map((text) => <p>{text}</p>)}</div>
+					{related.length > 0 && (
+						<section class="shop-links" aria-labelledby="shop-links-heading">
+							{/* Links on the left, the stacked boxes photo on the right. */}
+							<div class="shop-links-list">
+								<h2 id="shop-links-heading">Find these in the shop</h2>
+								<ul>
+									{related.map((p) => (
+										<li>
+											{/* e.g. /shop/prints#print-instant-joy: the product's category page, scrolled to it */}
+											<a href={`/shop/${p.categorySlug}#${p.id}`}>{p.name} →</a>
+										</li>
+									))}
+								</ul>
+							</div>
+							<Image
+								src={stackedBoxesImg}
+								alt="Deb's painted cardboard boxes stacked and tumbling, labeled Compassion, Clarity, Humor, Courage, Wisdom, Wonder, Humility, Self Respect, Love, Joy, and Creativity"
+								widths={[240, 480]}
+								sizes="240px"
+								class="shop-links-image"
+							/>
+						</section>
+					)}
+				</FoodForTheSoul>
 			) : s.photos && s.photos.length > 0 ? (
 				<PhotoGrid photos={s.photos} />
 			) : (
@@ -265,5 +312,46 @@ const isHeadstones = s.slug === 'headstones';
 	.back-link {
 		color: inherit;
 		font-weight: 600;
+	}
+
+	/* "Find these in the shop" (Food for the Soul): a plain list of text links,
+	   styled like the Back to Series link, with room between them. */
+	.shop-links {
+		display: flex;
+		align-items: center; /* photo lined up with the middle of the links */
+		gap: 1.5rem;
+		margin-top: 2rem;
+	}
+	.shop-links-list {
+		flex: 1; /* the links take the space left of the photo */
+	}
+	/* Square photo, about as tall as the heading + five links; shrinks on
+	   narrow screens (never more than 40% of the row) so the links keep room. */
+	.shop-links-image {
+		display: block;
+		flex: none;
+		width: min(240px, 40%);
+		height: auto;
+		border-radius: 8px;
+	}
+	.shop-links h2 {
+		margin: 0 0 0.75rem;
+		font-size: 1.25rem;
+	}
+	.shop-links ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.shop-links li + li {
+		margin-top: 0.6rem;
+	}
+	.shop-links a {
+		color: inherit;
+		font-weight: 600;
+	}
+	.shop-links a:focus-visible {
+		outline: 3px solid var(--ink);
+		outline-offset: 2px;
 	}
 </style>

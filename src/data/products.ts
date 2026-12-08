@@ -35,6 +35,11 @@ import collectedMomentsImg from '../assets/images/products/prints/collected-mome
 import originalSoulSupportImg from '../assets/images/products/soul-support/soul-support-cover.jpg';
 import extraSoulSupportImg from '../assets/images/products/soul-support/extra-cover.jpg';
 import headStonesImg from '../assets/images/series/headstones/headstones-print.jpg';
+import instantClarityImg from '../assets/images/series/food-for-soul/clarity.jpg';
+import instantCourageImg from '../assets/images/series/food-for-soul/courage.jpg';
+import instantCompassionImg from '../assets/images/series/food-for-soul/compassion.jpg';
+import instantJoyImg from '../assets/images/series/food-for-soul/joy.jpg';
+
 /** One label/value row shown in the overlay, e.g. { label: 'Size', value: '3 × 8 in' }. */
 export interface ProductSpec {
 	label: string;
@@ -391,6 +396,18 @@ export const products: Product[] = [
 			{ label: 'Size', value: '8.5×11' },
 		],
 	},
+	{
+		id: 'print-food-for-the-soul',
+		categorySlug: 'prints',
+		name: 'Food For the Soul',
+		price: 18,
+		description: 'We all could use some food for our soul.',
+		image: foodForTheSoulImg,
+		imageAlt: 'Food For the Soul Print',
+		specs: [
+			{ label: 'Size', value: '8.5×11' },
+		],
+	},
 	
 	
 	{
@@ -457,30 +474,44 @@ export const products: Product[] = [
 		id: 'print-instant-clarity',
 		categorySlug: 'prints',
 		name: 'Instant Clarity',
-		price: 40,
-		description: '[Placeholder description of this print.]',
+		price: 18,
+		description: 'When you need some clarity… or mail to family, friends, government officials.  Just cut, fold and tape for a box of instant clarity.',
+		image: instantClarityImg,
 		specs: [
-			{ label: 'Size', value: '[Print size]' },
+			{ label: 'Size', value: '8.5×11' },
 		],
 	},
 	{
 		id: 'print-instant-compassion',
 		categorySlug: 'prints',
 		name: 'Instant Compassion',
-		price: 40,
-		description: '[Placeholder description of this print.]',
+		price: 18,
+		description: 'Mail to your friends, your family, all sentient beings.  Because we all could use a little compassion. ',
+		image: instantCompassionImg,
 		specs: [
-			{ label: 'Size', value: '[Print size]' },
+			{ label: 'Size', value: '8.5x11' },
+		],
+	},
+	{
+		id: 'print-instant-joy',
+		categorySlug: 'prints',
+		name: 'Instant Joy',
+		price: 18,
+		description: 'Send to your friends, family, all sentient beings.  Because everyone could use some joy.  Try our other pro-visions for the soul…compassion, courage and coming soon…wisdom, love,self-respect and patience.',
+		image: instantJoyImg,
+		specs: [
+			{ label: 'Size', value: '8.5x11' },
 		],
 	},
 	{
 		id: 'print-instant-courage',
 		categorySlug: 'prints',
 		name: 'Instant Courage',
-		price: 40,
-		description: '[Placeholder description of this print.]',
+		price: 18,
+		description: 'For those times in your life when you need courage IMMEDIATELY',
+		image: instantCourageImg,
 		specs: [
-			{ label: 'Size', value: '[Print size]' },
+			{ label: 'Size', value: '8.5×11' },
 		],
 	},
 	{

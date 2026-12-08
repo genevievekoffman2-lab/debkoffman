@@ -1,0 +1,91 @@
+---
+// FoodForTheSoul.astro
+// The Food for the Soul series' two-column layout: Deb's food tower drawing on
+// the left (sticky, so it stays in view), the page's title and description on
+// the right. Same idea as Graveyard.astro for Headstones.
+//
+// Usage (on the Food for the Soul series page): put the title and description inside.
+//   <FoodForTheSoul><h1>Food for the Soul</h1><div class="description">…</div></FoodForTheSoul>
+//
+// Desktop (900px and up): photo column ~45%, text column ~55%.
+// Phones (under 900px): photo on top at full width, text below, nothing sticky.
+import { Image } from 'astro:assets';
+import foodTower from '../assets/images/series/food-for-soul/foodtower.jpeg';
+---
+
+<div class="food">
+	<div class="food-photo-col">
+		<Image
+			src={foodTower}
+			alt="Deb's drawing of a tall, tipsy tower of colorful boxes labeled Joy, Faith, Humility, Humor, Courage, Wonder, Compassion, Self Respect, Love, Clarity, Wisdom, and Creativity, wrapped in a string of yellow lights on a purple background, with the words “give from your heart, for your soul”"
+			widths={[450, 900]}
+			sizes="(max-width: 899.98px) 100vw, 540px"
+			class="food-photo"
+		/>
+	</div>
+	<div class="food-text">
+		<slot />
+	</div>
+</div>
+
+<style>
+	/* Phones (the default): one column, photo on top at full width, text below. */
+	.food {
+		display: grid;
+		gap: 1.5rem;
+		margin-bottom: 2rem;
+		text-align: left;
+	}
+	.food-photo {
+		display: block;
+		width: 100%;
+		height: auto; /* natural proportions, no cropping */
+	}
+
+	/* The title and description are written in the page, so they're styled
+	   with :global() (Astro scopes styles to the file that writes the element). */
+	.food-text :global(h1) {
+		margin: 0 0 1rem;
+	}
+	.food-text :global(.description) {
+		max-width: 65ch; /* comfortable reading width */
+		margin: 0;
+		line-height: 1.65;
+	}
+	.food-text :global(.description p) {
+		margin: 0 0 1.25em; /* space between paragraphs */
+	}
+
+	/* Desktop: two columns, 45% photo / 55% text.
+	   The series page is normally at most 1000px wide; this layout widens to
+	   1200px (never wider than the window minus the page's 1.5rem side spaces),
+	   so the text column has room for ~65 characters per line. */
+	@media (min-width: 900px) {
+		.food {
+			--food-w: min(1200px, 100vw - 3rem);
+			width: var(--food-w);
+			/* centers the wider box on the page (the article is narrower) */
+			margin-left: calc(50% - var(--food-w) / 2);
+			grid-template-columns: 45fr 55fr;
+			gap: 3rem;
+			align-items: start;
+		}
+		/* Sticky: the photo scrolls normally until it reaches 1.5rem from the top
+		   of the window, then stays there while the text scrolls beside it, until
+		   the end of the layout. (The header isn't sticky, so the photo starts just
+		   below it and takes the header's place once it scrolls away.) */
+		.food-photo-col {
+			position: sticky;
+			top: 1.5rem;
+		}
+		/* The drawing is twice as tall as it is wide, so at full column width it
+		   would be taller than the window. Cap its height at the window height;
+		   the width follows, so it keeps its shape, centered in its column. */
+		.food-photo {
+			width: auto;
+			max-width: 100%;
+			max-height: calc(100vh - 3rem);
+			margin: 0 auto;
+		}
+	}
+</style>

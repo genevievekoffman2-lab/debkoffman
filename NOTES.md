@@ -1071,3 +1071,49 @@ A running log of what was built and why. Newest at the bottom.
   go inside `<Graveyard>`, and the title is visible again (the `.sr-only` style
   is gone). Other series are unchanged.
 - The full description fits, so it isn't shortened.
+
+## Food for the Soul: two-column layout with a sticky photo
+- Same approach as Headstones: a slug check in
+  `src/pages/art/series/[slug].astro` (`isFoodForTheSoul`) plus a dedicated
+  component, `src/components/FoodForTheSoul.astro`. The page passes the title
+  and description in through a `<slot />`. `hasOwnLayout` (Headstones or Food
+  for the Soul) skips the usual title and description at the top of the page.
+- 900px and up: a grid with two columns, 45fr / 55fr. `fr` means a share of the
+  free space, so this is 45% / 55%. The layout widens from the series page's
+  1000px to `min(1200px, 100vw - 3rem)` so the text column has room for ~65
+  characters per line (`max-width: 65ch`; 1ch is about one character's width).
+- Photo: `src/assets/images/series/food-for-soul/foodtower.jpeg` (1200×2400).
+  Its column is `position: sticky; top: 1.5rem`: it scrolls normally until it is
+  1.5rem from the top of the window, then stays there while the text scrolls,
+  until the end of the layout. The header isn't sticky, so the photo starts
+  below the header. Its height is capped at the window height
+  (`max-height: calc(100vh - 3rem)`) so the whole drawing stays in view. It
+  keeps its shape, uncropped.
+- Under 900px: one column, the photo at full width on top, the text below,
+  nothing sticky.
+- `series.ts`: 3 placeholder paragraphs. `description` already took
+  `string | string[]`.
+
+## Food for the Soul: "Find these in the shop" links
+- All five prints were already in products.ts: print-instant-clarity,
+  print-instant-compassion, print-instant-joy, print-instant-courage,
+  print-food-for-the-soul.
+- `src/data/series.ts`: a new optional `relatedProducts?: string[]` on `Series`
+  (product ids, in display order), set on food-for-the-soul.
+- `src/pages/art/series/[slug].astro`: looks up each id in products.ts. A wrong
+  id stops the build with an error. Inside `<FoodForTheSoul>`, under the
+  description: an `<h2>` "Find these in the shop" and a list of text links
+  `<name> →` to `/shop/<categorySlug>#<id>` (the shop page's `<li id=…>`
+  anchors). Styled like the Back to Series link (ink color, semibold,
+  underlined), 0.6rem apart. Rendered only in the Food for the Soul layout, so
+  other series pages are unchanged.
+
+## Food for the Soul: stacked boxes photo beside the shop links
+- `src/pages/art/series/[slug].astro`: `.shop-links` is now a flex row (flexbox:
+  lays its children out side by side). The heading and links are on the left
+  (`flex: 1`, taking the leftover space), and
+  `src/assets/images/series/food-for-soul/stacked-boxes.jpg` (500×500) is on the
+  right, vertically centered on the links.
+- The photo is `min(240px, 40%)` wide (about as tall as the heading plus five
+  links), shrinks on narrow screens so the links keep their room, and has 8px
+  rounded corners (like the ArtBubble card image).
