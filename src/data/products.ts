@@ -40,7 +40,10 @@ import instantClarityImg from '../assets/images/series/food-for-soul/clarity.jpg
 import instantCourageImg from '../assets/images/series/food-for-soul/courage.jpg';
 import instantCompassionImg from '../assets/images/series/food-for-soul/compassion.jpg';
 import instantJoyImg from '../assets/images/series/food-for-soul/joy.jpg';
-
+import wellBeingSignsImg from '../assets/images/products/prints/wellBeingSignsCover.jpg';
+import sittingWithAllImg from '../assets/images/products/prints/sitting-with-all-print.jpg';
+import observingFearImg from '../assets/images/products/prints/observingFearPrint.jpg';
+import transformingFearImg from '../assets/images/products/prints/transforming-fear.jpg';
 /** One label/value row shown in the overlay, e.g. { label: 'Size', value: '3 × 8 in' }. */
 export interface ProductSpec {
 	label: string;
@@ -83,6 +86,30 @@ export const products: Product[] = [
 		description: 'Mail them, frame them, meditate on them.',
 		image: feelingSecureImg,
 		imageAlt: 'Debs Cartoon of Feeling Secure',
+		specs: [
+			{ label: 'Size', value: '3 × 8 in' },
+		],
+	},
+	{
+		id: '3x8-different-views',
+		categorySlug: '3x8-notecards',
+		name: 'Different Views',
+		price: 5,
+		description: '[Placeholder description of this notecard.]',
+		image: differentViewsImg,
+		imageAlt: 'Debs Cartoon of Different Views',
+		specs: [
+			{ label: 'Size', value: '3 × 8 in' },
+		],
+	},
+	{
+		id: '3x8-barrel-o-words',
+		categorySlug: '3x8-notecards',
+		name: 'Barrel’ O Words',
+		price: 5,
+		description: 'Sometimes I just can’t find the right words.',
+		image: barrelOWordsImg,
+		imageAlt: 'Debs Cartoon of Barrel O Words',
 		specs: [
 			{ label: 'Size', value: '3 × 8 in' },
 		],
@@ -157,18 +184,7 @@ export const products: Product[] = [
 			{ label: 'Size', value: '3 × 8 in' },
 		],
 	},
-	{
-		id: '3x8-different-views',
-		categorySlug: '3x8-notecards',
-		name: 'Different Views',
-		price: 5,
-		description: '[Placeholder description of this notecard.]',
-		image: differentViewsImg,
-		imageAlt: 'Debs Cartoon of Different Views',
-		specs: [
-			{ label: 'Size', value: '3 × 8 in' },
-		],
-	},
+	
 	{
 		id: '3x8-then-when-now',
 		categorySlug: '3x8-notecards',
@@ -179,18 +195,7 @@ export const products: Product[] = [
 			{ label: 'Size', value: '3 × 8 in' },
 		],
 	},
-	{
-		id: '3x8-barrel-o-words',
-		categorySlug: '3x8-notecards',
-		name: 'Barrel’ O Words',
-		price: 5,
-		description: 'Sometimes I just can’t find the right words.',
-		image: barrelOWordsImg,
-		imageAlt: 'Debs Cartoon of Barrel O Words',
-		specs: [
-			{ label: 'Size', value: '3 × 8 in' },
-		],
-	},
+	
 	{
 		id: '3x8-boxed-notecards',
 		categorySlug: '3x8-notecards',
@@ -388,15 +393,18 @@ export const products: Product[] = [
 	// ---- Prints ----
 	// Prices and sizes are placeholders.
 	{
-		id: 'print-sit-with-it-all',
+		id: 'print-food-for-the-soul',
 		categorySlug: 'prints',
-		name: 'Sit With It All',
-		price: 40,
-		description: '[Placeholder description of this print.]',
+		name: 'Food For the Soul',
+		price: 18,
+		description: 'We all could use some food for our soul.',
+		image: foodForTheSoulImg,
+		imageAlt: 'Food For the Soul Print',
 		specs: [
-			{ label: 'Size', value: '[Print size]' },
+			{ label: 'Size', value: '8.5×11' },
 		],
 	},
+	 
 	{
 		id: 'print-headstones',
 		categorySlug: 'prints',
@@ -410,79 +418,18 @@ export const products: Product[] = [
 		],
 	},
 	{
-		id: 'print-food-for-the-soul',
+		id: 'print-well-being-signs',
 		categorySlug: 'prints',
-		name: 'Food For the Soul',
+		name: 'Signs Of Well-Being',
 		price: 18,
-		description: 'We all could use some food for our soul.',
-		image: foodForTheSoulImg,
-		imageAlt: 'Food For the Soul Print',
+		description: 'When I pay attention to what I’m saying and doing, I am directed towards suffering or well-being.',
+		image: wellBeingSignsImg,
+		imageAlt: 'Signs Of Well Being Print',
 		specs: [
 			{ label: 'Size', value: '8.5×11' },
 		],
 	},
-	
-	
-	{
-		id: 'print-2-paths',
-		categorySlug: 'prints',
-		name: '2 Paths',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
-	{
-		id: 'print-observing-fear',
-		categorySlug: 'prints',
-		name: 'Observing Fear',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
-	{
-		id: 'print-transforming-fear',
-		categorySlug: 'prints',
-		name: 'Transforming Fear',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
-	{
-		id: 'print-my-mind',
-		categorySlug: 'prints',
-		name: 'My Mind',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
-	{
-		id: 'print-creative-block',
-		categorySlug: 'prints',
-		name: 'Creative Block',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
-	{
-		id: 'print-watching-the-grass-grow',
-		categorySlug: 'prints',
-		name: 'Watching The Grass Grow',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
+
 	{
 		id: 'print-instant-clarity',
 		categorySlug: 'prints',
@@ -528,86 +475,6 @@ export const products: Product[] = [
 		],
 	},
 	{
-		id: 'print-writing',
-		categorySlug: 'prints',
-		name: 'Writing',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
-	{
-		id: 'print-one-two-many-views',
-		categorySlug: 'prints',
-		name: 'One, Two Many Views',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
-	{
-		id: 'print-box-of-views',
-		categorySlug: 'prints',
-		name: 'Box Of Views',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
-	{
-		id: 'print-make-space',
-		categorySlug: 'prints',
-		name: 'Make Space',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
-	{
-		id: 'print-marvelous-day',
-		categorySlug: 'prints',
-		name: 'Marvelous Day',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
-	{
-		id: 'print-map-of-yesterday',
-		categorySlug: 'prints',
-		name: 'Map of Yesterday',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
-	{
-		id: 'print-looking',
-		categorySlug: 'prints',
-		name: 'Looking',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
-	{
-		id: 'print-map-of-the-territory',
-		categorySlug: 'prints',
-		name: 'Map Of The Territory',
-		price: 40,
-		description: '[Placeholder description of this print.]',
-		specs: [
-			{ label: 'Size', value: '[Print size]' },
-		],
-	},
-	{
 		id: 'print-make-room-for-all-you-need',
 		categorySlug: 'prints',
 		name: 'Make Room For All You Need',
@@ -640,4 +507,162 @@ export const products: Product[] = [
 			{ label: 'Size', value: '8.5×11' },
 		],
 	},
+	 
+	{
+		id: 'print-sit-with-it-all',
+		categorySlug: 'prints',
+		name: 'Sit With It All',
+		price: 18,
+		description: 'Sitting with anything that arises, without judgment, has the power to open my heart and clear my mind.',
+		image: sittingWithAllImg,
+		specs: [
+			{ label: 'Size', value: '8.5×11' },
+		],
+	},
+	
+	 
+	{
+		id: 'print-observing-fear',
+		categorySlug: 'prints',
+		name: 'Observing Fear',
+		price: 18,
+		description: 'Observing my fear helps me to accept it, honor it, hear its deeper message.',
+		image: observingFearImg,
+		specs: [
+			{ label: 'Size', value: '8.5x11' },
+		],
+	},
+	{
+		id: 'print-transforming-fear',
+		categorySlug: 'prints',
+		name: 'Transforming Fear',
+		price: 18,
+		description: 'Sometimes I can laugh at my fear.',
+		image: transformingFearImg,
+		specs: [
+			{ label: 'Size', value: '8.5x11' },
+		],
+	},
+	{
+		id: 'print-my-mind',
+		categorySlug: 'prints',
+		name: 'My Mind',
+		price: 18,
+		description: '[Placeholder description of this print.]',
+		specs: [
+			{ label: 'Size', value: '[Print size]' },
+		],
+	},
+	{
+		id: 'print-creative-block',
+		categorySlug: 'prints',
+		name: 'Creative Block',
+		price: 18,
+		description: '[Placeholder description of this print.]',
+		specs: [
+			{ label: 'Size', value: '[Print size]' },
+		],
+	},
+	{
+		id: 'print-watching-the-grass-grow',
+		categorySlug: 'prints',
+		name: 'Watching The Grass Grow',
+		price: 18,
+		description: '[Placeholder description of this print.]',
+		specs: [
+			{ label: 'Size', value: '[Print size]' },
+		],
+	},
+	 
+	{
+		id: 'print-writing',
+		categorySlug: 'prints',
+		name: 'Writing',
+		price: 18,
+		description: '[Placeholder description of this print.]',
+		specs: [
+			{ label: 'Size', value: '[Print size]' },
+		],
+	},
+	{
+		id: 'print-one-two-many-views',
+		categorySlug: 'prints',
+		name: 'One, Two Many Views',
+		price: 18,
+		description: '[Placeholder description of this print.]',
+		specs: [
+			{ label: 'Size', value: '[Print size]' },
+		],
+	},
+	{
+		id: 'print-box-of-views',
+		categorySlug: 'prints',
+		name: 'Box Of Views',
+		price: 18,
+		description: '[Placeholder description of this print.]',
+		specs: [
+			{ label: 'Size', value: '[Print size]' },
+		],
+	},
+	{
+		id: 'print-make-space',
+		categorySlug: 'prints',
+		name: 'Make Space',
+		price: 18,
+		description: '[Placeholder description of this print.]',
+		specs: [
+			{ label: 'Size', value: '[Print size]' },
+		],
+	},
+	{
+		id: 'print-marvelous-day',
+		categorySlug: 'prints',
+		name: 'Marvelous Day',
+		price: 18,
+		description: '[Placeholder description of this print.]',
+		specs: [
+			{ label: 'Size', value: '[Print size]' },
+		],
+	},
+	{
+		id: 'print-map-of-yesterday',
+		categorySlug: 'prints',
+		name: 'Map of Yesterday',
+		price: 18,
+		description: '[Placeholder description of this print.]',
+		specs: [
+			{ label: 'Size', value: '[Print size]' },
+		],
+	},
+	{
+		id: 'print-looking',
+		categorySlug: 'prints',
+		name: 'Looking',
+		price: 18,
+		description: '[Placeholder description of this print.]',
+		specs: [
+			{ label: 'Size', value: '[Print size]' },
+		],
+	},
+	{
+		id: 'print-map-of-the-territory',
+		categorySlug: 'prints',
+		name: 'Map Of The Territory',
+		price: 18,
+		description: '[Placeholder description of this print.]',
+		specs: [
+			{ label: 'Size', value: '[Print size]' },
+		],
+	},
+	{
+		id: 'print-2-paths',
+		categorySlug: 'prints',
+		name: '2 Paths',
+		price: 18,
+		description: '[Placeholder description of this print.]',
+		specs: [
+			{ label: 'Size', value: '[Print size]' },
+		],
+	},
+	 
 ];
