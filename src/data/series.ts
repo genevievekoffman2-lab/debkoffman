@@ -28,6 +28,7 @@ import reneeMomentsImg from '../assets/images/series/just-a-moment/moments-renee
 import larryMomentsImg from '../assets/images/series/just-a-moment/moments-larry-400.jpg';
 import collectedMomentsPrintImg from '../assets/images/products/prints/collected-moments.jpg';
 import headstonesPrintImg from '../assets/images/series/headstones/headstones-print.jpg'; // same image as the print-headstones product
+import stareItsNiceCoverImg from '../assets/images/products/books/dontstareCover.jpg'; // same image as the stare-its-nice book product
 import stackedBoxes from '../assets/images/series/food-for-soul/stacked-boxes.jpg';
 
 /** One photo in a series' photo grid (PhotoGrid). */
@@ -67,6 +68,10 @@ export interface Series {
 	 *  show them. Shown as "Find these in the shop" text links on the series'
 	 *  page (for now, only on Food for the Soul). A wrong id stops the build. */
 	relatedProducts?: string[];
+	/** Optional YouTube video, shown below the description (see
+	 *  src/components/YouTubeEmbed.astro). youtubeId is the part after "v=" in the
+	 *  YouTube link; title describes the video for screen readers. */
+	video?: { youtubeId: string; title: string };
 }
 
 export const series: Series[] = [
@@ -106,7 +111,10 @@ export const series: Series[] = [
 	{
 		slug: 'wheel',
 		title: 'Wheel',
-		description: 'I always have a choice.',
+		description: [
+			'I always have a choice.',
+			'Made of plywood and acrylic paint, really spins!  Approx 2’x2’ish - more details coming soon'
+		],
 		image: wheelCoverImg,
 		photos: [
 			{
@@ -155,6 +163,16 @@ export const series: Series[] = [
 		description: 'These cardboard costumes (and accompanying song) became a little performance piece.  These are my friends from my authentic movement womens group.  You can watch the youtube video.  You can also see more pictures in my Don’t Stare Its Not Nice book.',
 		image: breastImg,
 		imageAlt: 'Deb and friends with breast art',
+		video: {
+			youtubeId: '_-8HO32gNuY',
+			title: 'Love Your Body – Deb Koffman',
+		},
+		bubble: {
+			bubbleImage: stareItsNiceCoverImg,
+			cardImage: stareItsNiceCoverImg,
+			text: 'See more in the Stare Its Nice book',
+			href: '/shop/books#stare-its-nice',
+		},
 	},
 	{
 		slug: 'just-a-moment',

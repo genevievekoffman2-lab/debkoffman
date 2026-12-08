@@ -11,6 +11,7 @@ import Lightbox from '../../../components/Lightbox.astro';
 import ArtBubble from '../../../components/ArtBubble.astro';
 import Graveyard from '../../../components/Graveyard.astro';
 import FoodForTheSoul from '../../../components/FoodForTheSoul.astro';
+import YouTubeEmbed from '../../../components/YouTubeEmbed.astro';
 import { lightboxSrc } from '../../../lib/lightbox';
 import { series, type Series } from '../../../data/series';
 import { products } from '../../../data/products';
@@ -55,7 +56,8 @@ const related = (s.relatedProducts ?? []).map((id) => {
 ---
 
 <BaseLayout title={s.title}>
-	<article class="series-page">
+	{/* series-page--<slug> lets one series have its own page styles (e.g. Wheel's background). */}
+	<article class={`series-page series-page--${s.slug}`}>
 		{/* On Headstones and Food for the Soul the title and description go inside
 		    their own component (below). On Headstones (<Graveyard>), they're
 		    which shows them over the top of the photo. */}
@@ -87,6 +89,9 @@ const related = (s.relatedProducts ?? []).map((id) => {
 				<div class="description">{paragraphs.map((text) => <p>{text}</p>)}</div>
 			)
 		}
+
+		{/* YouTube video below the description, only on series that have one (series.ts "video"). */}
+		{s.video && <YouTubeEmbed videoId={s.video.youtubeId} title={s.video.title} />}
 
 		{
 			isHeadstones ? (
@@ -210,6 +215,12 @@ const related = (s.relatedProducts ?? []).map((id) => {
 </script>
 
 <style>
+	/* Wheel only: the same green background as the Her Art page (src/pages/art.astro).
+	   :has() matches <body> only when the Wheel article is on the page, so other
+	   pages keep the site's cream (#fffdf8, set in BaseLayout). */
+	:global(body:has(.series-page--wheel)) {
+		background: #cbcf44;
+	}
 	.series-page {
 		max-width: 1000px;
 		margin: 0 auto 3rem;

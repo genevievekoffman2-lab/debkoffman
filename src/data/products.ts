@@ -28,6 +28,7 @@ import seeingThingsImg from '../assets/images/products/books/seeing-things-cover
 import noticeThisImg from '../assets/images/products/books/notice-this-cover.jpg';
 import facingFearImg from '../assets/images/products/books/fear-cover.jpeg';
 import foodForTheSoulImg from '../assets/images/products/books/food-for-the-soul-cover.jpeg';
+import stareItsNiceCover from '../assets/images/products/books/dontstareCover.jpg';
 import howToHaveAMarvelousDayImg from '../assets/images/products/books/how-to-have-a-marvelous-day-cover.jpg';
 // Prints
 import makeRoomForAllYouNeedImg from '../assets/images/products/prints/make-room-for-what-you-need.jpg';
@@ -370,6 +371,18 @@ export const products: Product[] = [
 		description: '[Description of How To Have A Marvelous Day]',
 		image: howToHaveAMarvelousDayImg,
 		imageAlt: 'Cover of How To Have A Marvelous Day',
+	},
+	{
+		id: 'stare-its-nice',
+		categorySlug: 'books',
+		name: 'Stare Its Nice',
+		price: 45,
+		description: [
+			'A collection of lifesize cardboard paintings, installations and poems by Deb in hardcover edition.',
+			'A wonderful, insightful coffee table book',
+		],
+		image: stareItsNiceCover,
+		imageAlt: 'Cover of Stare Its Nice',
 	},
 
 	// ---- Prints ----

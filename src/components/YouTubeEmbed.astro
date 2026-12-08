@@ -1,0 +1,55 @@
+---
+// YouTubeEmbed.astro
+// A YouTube video player that fills the width (up to 900px), centered, and
+// keeps the 16:9 widescreen shape at any screen size.
+//
+// Usage:
+//   import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+//   <YouTubeEmbed videoId="_-8HO32gNuY" title="Love Your Body – Deb Koffman" />
+//
+// Props:
+//   videoId: the part after "v=" in a YouTube link
+//            (youtube.com/watch?v=_-8HO32gNuY → "_-8HO32gNuY")
+//   title:   describes the video for screen readers (iframes need a title)
+//
+// Notes:
+//   - youtube-nocookie.com is YouTube's "privacy-enhanced mode": YouTube
+//     doesn't set tracking cookies until the visitor plays the video.
+//   - loading="lazy": the browser doesn't load the player until it's
+//     scrolled near, so the page itself loads faster.
+//   - iframe: a box that shows another web page (here, YouTube's player)
+//     inside this one.
+
+interface Props {
+	videoId: string;
+	title: string;
+}
+
+const { videoId, title } = Astro.props;
+---
+
+<div class="youtube">
+	<iframe
+		src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+		title={title}
+		loading="lazy"
+		allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+		referrerpolicy="strict-origin-when-cross-origin"
+		allowfullscreen
+	></iframe>
+</div>
+
+<style>
+	.youtube {
+		width: 100%;
+		max-width: 900px;
+		margin: 0 auto 2rem; /* centered */
+	}
+	.youtube iframe {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9; /* widescreen shape; the height follows the width */
+		border: 0;
+	}
+</style>

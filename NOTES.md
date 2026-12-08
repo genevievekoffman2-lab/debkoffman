@@ -1117,3 +1117,39 @@ A running log of what was built and why. Newest at the bottom.
 - The photo is `min(240px, 40%)` wide (about as tall as the heading plus five
   links), shrinks on narrow screens so the links keep their room, and has 8px
   rounded corners (like the ArtBubble card image).
+
+## Wheel: green page background
+- `src/pages/art/series/[slug].astro`: the `<article>` now also gets the class
+  `series-page--<slug>` (e.g. `series-page--wheel`), so a single series can have
+  its own styles.
+- `:global(body:has(.series-page--wheel)) { background: #cbcf44; }`, the same
+  green and the same `body:has(...)` approach as the Her Art page
+  (`src/pages/art.astro`). `:has()` matches the body only when it contains the
+  Wheel article, so other pages keep the cream #fffdf8.
+
+## YouTube videos on series pages (Love Your Body)
+- New `src/components/YouTubeEmbed.astro` (props `videoId`, `title`): an
+  iframe (a box showing another web page inside this one) pointing at
+  `https://www.youtube-nocookie.com/embed/<videoId>`. youtube-nocookie is
+  YouTube's privacy-enhanced mode: no tracking cookies until the video is played.
+  - `loading="lazy"`, `allowfullscreen`, YouTube's standard `allow` list, no
+    border. Full width up to 900px, centered. `aspect-ratio: 16 / 9` keeps the
+    widescreen shape at any width.
+- `src/data/series.ts`: optional `video?: { youtubeId, title }` on `Series`, set
+  on love-your-body (`_-8HO32gNuY`).
+- `src/pages/art/series/[slug].astro`: renders `<YouTubeEmbed>` below the
+  description when the series has a `video`.
+- Installations: they have no "[Video goes here]" placeholder (just an unused
+  `.video` CSS rule in `src/pages/art/installations/[slug].astro`), so they
+  weren't changed.
+
+## Love Your Body: art bubble linking to the Stare Its Nice book
+- `src/data/series.ts`: love-your-body gets a `bubble` (same field as Just a
+  Moment and Headstones). Image: `products/books/dontstareCover.jpg` (the
+  `stare-its-nice` product's cover). Text: "See more in the Stare Its Nice book".
+  Link: `/shop/books#stare-its-nice`.
+- No page changes needed: `[slug].astro` already renders `<ArtBubble>` for any
+  series with a `bubble`.
+- Known overlap: on windows ~768–1050px wide, the bubble's left edge sits over
+  the right edge of the 900px video (where YouTube's fullscreen button is) when
+  the video's bottom is scrolled to the bottom of the window.
