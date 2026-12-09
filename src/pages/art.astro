@@ -2,12 +2,14 @@
 // art.astro → the Her Art page, served at "/art"
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LinkCard from '../components/LinkCard.astro';
+import RedArrowCursor from '../components/RedArrowCursor.astro';
 import seriesDoor from '../assets/images/her-art/series-door.png';
 import installationsDoor from '../assets/images/her-art/installations-door.png';
 import moreDoor from '../assets/images/her-art/more-to-marvel-at-door.png';
 ---
 
-<BaseLayout title="Her Art"> 
+<BaseLayout title="Her Art">
+	<RedArrowCursor /> {/* Deb's red arrow as the mouse cursor on this page */}
 
 	<div class="art-cards">
 		<LinkCard

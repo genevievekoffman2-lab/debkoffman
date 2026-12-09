@@ -8,6 +8,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ArtBubble from '../../../components/ArtBubble.astro';
 import YouTubeEmbed from '../../../components/YouTubeEmbed.astro';
 import PhotoGallery from '../../../components/PhotoGallery.astro';
+import RedArrowCursor from '../../../components/RedArrowCursor.astro';
 import { installations, type Installation } from '../../../data/installations';
 
 export const getStaticPaths = (() => {
@@ -28,6 +29,7 @@ const paragraphs = Array.isArray(item.description) ? item.description : [item.de
 ---
 
 <BaseLayout title={item.title}>
+	<RedArrowCursor /> {/* Deb's red arrow as the mouse cursor on every installation page */}
 	<article class="installation-page">
 		<h1>{item.title}</h1>
 		{paragraphs.map((text) => <p class="description">{text}</p>)}

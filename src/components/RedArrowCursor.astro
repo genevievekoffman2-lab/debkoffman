@@ -1,0 +1,43 @@
+---
+// RedArrowCursor.astro
+// Turns the mouse cursor into Deb's red arrow, on the page that includes it.
+//
+// Usage (anywhere inside a page's <BaseLayout>):
+//   import RedArrowCursor from '../components/RedArrowCursor.astro';
+//   <RedArrowCursor />
+//
+// Used on: /art (Her Art), /art/installations, /art/series, /shop, and every
+// page under those last three.
+//
+// How it works:
+//   - Browsers ignore cursor images bigger than 128px, and the drawing
+//     (src/assets/images/shared/arrow-red-cursor.png) is 224×393px. getImage()
+//     makes a 32px-wide PNG copy at build time; the original is untouched.
+//   - The style is written inline (is:inline), so it only exists on pages that
+//     include this component. It never leaks to the rest of the site.
+//   - The arrow is used everywhere on the page, including over links and
+//     buttons (which normally switch to a pointing hand). !important beats the
+//     `cursor: pointer` that components like ArtBubble set.
+//   - Text inputs keep the normal text cursor (the I-beam).
+//   - "16 1" is the hotspot: the exact pixel that clicks, the arrow's tip.
+import { getImage } from 'astro:assets';
+import arrowImg from '../assets/images/shared/arrow-red-cursor.png';
+
+const cursor = await getImage({ src: arrowImg, width: 32, format: 'png' });
+
+const css = `
+	html, html * {
+		cursor: url("${cursor.src}") 16 1, auto !important;
+	}
+	html :is(
+		input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"],
+			[type="radio"], [type="range"], [type="file"], [type="color"]),
+		textarea,
+		[contenteditable]
+	) {
+		cursor: text !important;
+	}
+`;
+---
+
+<style is:inline set:html={css}></style>

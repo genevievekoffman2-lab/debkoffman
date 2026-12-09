@@ -9,6 +9,7 @@
 // solid blue shadow.
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import RedArrowCursor from '../components/RedArrowCursor.astro';
 import { shopCategories } from '../data/shopCategories';
 import borderH from '../assets/images/products/border-strip-horizontal.png';
 import borderV from '../assets/images/products/border-strip-vertical.png';
@@ -21,6 +22,7 @@ const tealTexture = `url(${tealBg.src})`;
 ---
 
 <BaseLayout title="Shop">
+	<RedArrowCursor /> {/* Deb's red arrow as the mouse cursor on this page */}
 	<section class="shop-panel">
 		<!-- The four border strips. Top/bottom run the full width (so they cover
 		     the corners); left/right run between them. -->

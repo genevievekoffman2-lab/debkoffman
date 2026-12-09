@@ -44,6 +44,20 @@ import wellBeingSignsImg from '../assets/images/products/prints/wellBeingSignsCo
 import sittingWithAllImg from '../assets/images/products/prints/sitting-with-all-print.jpg';
 import observingFearImg from '../assets/images/products/prints/observingFearPrint.jpg';
 import transformingFearImg from '../assets/images/products/prints/transforming-fear.jpg';
+
+//3x8 cards
+import highlightOfJourneyImg from '../assets/images/products/3x8-notecards/highlight-of-the-journey.jpg';
+import nowLeavingPainImg from '../assets/images/products/3x8-notecards/now-leaving-pain.jpg';
+import safeChallengingImg from '../assets/images/products/3x8-notecards/safe-challenging-certain.jpg';
+import endIsBeginningImg from '../assets/images/products/3x8-notecards/end-is-beginning.jpg';
+import highlightofJourneyImg from '../assets/images/products/3x8-notecards/highlight-of-the-journey.jpg';
+import itsWhatInspiresImg from '../assets/images/products/3x8-notecards/its-what-inspires.jpg';
+import safeChallengingCertain from '../assets/images/products/3x8-notecards/safe-challenging-certain.jpg';
+import travelTheRoadImg from '../assets/images/products/3x8-notecards/travel-the-road.jpg';
+import peaceIsChoiceImg from '../assets/images/products/3x8-notecards/peace-is-a-choice.jpg';
+import thenWhenNowImg from '../assets/images/products/3x8-notecards/then-when-now.jpg';
+
+
 /** One label/value row shown in the overlay, e.g. { label: 'Size', value: '3 × 8 in' }. */
 export interface ProductSpec {
 	label: string;
@@ -119,7 +133,8 @@ export const products: Product[] = [
 		categorySlug: '3x8-notecards',
 		name: 'Highlight of the Journey',
 		price: 5,
-		description: '[Placeholder description of this notecard.]',
+		description: 'The highlight is one part of the journey.',
+		image: highlightOfJourneyImg,
 		specs: [
 			{ label: 'Size', value: '3 × 8 in' },
 		],
@@ -129,7 +144,8 @@ export const products: Product[] = [
 		categorySlug: '3x8-notecards',
 		name: 'Now Leaving Pain',
 		price: 5,
-		description: '[Placeholder description of this notecard.]',
+		description: 'Not-knowing is the place of healing, of the heart.',
+		image: nowLeavingPainImg,
 		specs: [
 			{ label: 'Size', value: '3 × 8 in' },
 		],
@@ -139,7 +155,8 @@ export const products: Product[] = [
 		categorySlug: '3x8-notecards',
 		name: 'Safe, Challenging, Certain',
 		price: 5,
-		description: '[Placeholder description of this notecard.]',
+		description: 'Good to know when I feel safe and when I feel challenged.  And what I feel when I take a risk.',
+		image: safeChallengingImg,
 		specs: [
 			{ label: 'Size', value: '3 × 8 in' },
 		],
@@ -149,7 +166,8 @@ export const products: Product[] = [
 		categorySlug: '3x8-notecards',
 		name: 'It’s What It Inspires',
 		price: 5,
-		description: '[Placeholder description of this notecard.]',
+		description: 'We see what we want to see in anything and we use it the way we want to use it.',
+		image: itsWhatInspiresImg,
 		specs: [
 			{ label: 'Size', value: '3 × 8 in' },
 		],
@@ -159,7 +177,8 @@ export const products: Product[] = [
 		categorySlug: '3x8-notecards',
 		name: 'Peace is a Choice',
 		price: 5,
-		description: '[Placeholder description of this notecard.]',
+		description: 'How can I let go of hating, blaming, resenting, struggling, in order to be at peace with myself?  Focusing on wanting to feel peace in my heart helps.',
+		image: peaceIsChoiceImg,
 		specs: [
 			{ label: 'Size', value: '3 × 8 in' },
 		],
@@ -169,7 +188,8 @@ export const products: Product[] = [
 		categorySlug: '3x8-notecards',
 		name: 'Travel the Road In Your Own Way',
 		price: 5,
-		description: '[Placeholder description of this notecard.]',
+		description: 'How you travel the path is up to you….',
+		image: travelTheRoadImg,
 		specs: [
 			{ label: 'Size', value: '3 × 8 in' },
 		],
@@ -179,7 +199,8 @@ export const products: Product[] = [
 		categorySlug: '3x8-notecards',
 		name: 'The end is just the beginning',
 		price: 5,
-		description: '[Placeholder description of this notecard.]',
+		description: 'The end is just the beginning…the end of a relationship, a job, childhood, a meal, a life…',
+		image: endIsBeginningImg,
 		specs: [
 			{ label: 'Size', value: '3 × 8 in' },
 		],
@@ -190,7 +211,8 @@ export const products: Product[] = [
 		categorySlug: '3x8-notecards',
 		name: 'Then, When, Now',
 		price: 5,
-		description: '[Placeholder description of this notecard.]',
+		description: 'I can remember the past, imagine the future, be here now.',
+		image: thenWhenNowImg,
 		specs: [
 			{ label: 'Size', value: '3 × 8 in' },
 		],

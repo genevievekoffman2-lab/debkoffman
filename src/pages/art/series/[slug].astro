@@ -12,6 +12,7 @@ import ArtBubble from '../../../components/ArtBubble.astro';
 import Graveyard from '../../../components/Graveyard.astro';
 import FoodForTheSoul from '../../../components/FoodForTheSoul.astro';
 import YouTubeEmbed from '../../../components/YouTubeEmbed.astro';
+import RedArrowCursor from '../../../components/RedArrowCursor.astro';
 import { lightboxSrc } from '../../../lib/lightbox';
 import { series, type Series } from '../../../data/series';
 import { products } from '../../../data/products';
@@ -56,6 +57,7 @@ const related = (s.relatedProducts ?? []).map((id) => {
 ---
 
 <BaseLayout title={s.title}>
+	<RedArrowCursor /> {/* Deb's red arrow as the mouse cursor on every series page */}
 	{/* series-page--<slug> lets one series have its own page styles (e.g. Wheel's background). */}
 	<article class={`series-page series-page--${s.slug}`}>
 		{/* On Headstones and Food for the Soul the title and description go inside

@@ -1201,3 +1201,41 @@ A running log of what was built and why. Newest at the bottom.
 - `installations/[slug].astro`: the "[Photos go here]" placeholder only shows on
   entries with no `photos` and no `gallery`, so it's gone from Magic Lamp. It
   still shows on Signs of Well-Being, which has neither.
+
+## ArtBubble: bigger closed bubble
+- `src/components/ArtBubble.astro`: the round bubble is now 128px instead of
+  64px. Its image loads at 256px so it stays sharp on high-resolution screens.
+  It stays 1.5rem from the bottom and right edges.
+- The shadow doubled too: 0 12px 36px normally, 0 20px 48px on hover.
+- The open card is still 240px wide and still opens 12px above the bubble.
+  Its `bottom: calc(100% + 12px)` is measured from the bubble's height, so it
+  moved up automatically.
+- The card's image now has `max-height: calc(100vh - 128px - 13rem)` with
+  `object-fit: contain`, so tall art shrinks to fit (uncropped) instead of
+  pushing the card off the top of short windows. `vh` = 1% of the window height.
+- Applies on every page that uses ArtBubble (series and installation pages).
+
+## Red arrow cursor on Installations & Booths
+- New `src/components/RedArrowCursor.astro`: makes the mouse cursor Deb's red
+  arrow (`src/assets/images/shared/arrow-red-cursor.png`) on any page that
+  includes `<RedArrowCursor />`.
+  - Browsers ignore cursor images over 128px, and the drawing is 224×393px, so
+    `getImage()` (Astro's build-time image resizer) makes a 32×56px PNG copy.
+  - The style is inline (`is:inline`), so it only lands on pages that use the
+    component, never site-wide.
+  - Same arrow over links and buttons (`!important` beats `cursor: pointer`).
+    Text inputs keep the text cursor.
+  - Hotspot (the pixel that actually clicks) is the arrow's tip: `16 1`.
+- Added to `src/pages/art/installations.astro` and
+  `src/pages/art/installations/[slug].astro`, so the list page and all six
+  installation pages get it, including the top bar, ArtBubble and lightbox.
+- Also added `<RedArrowCursor />` to `src/pages/art/series.astro` and
+  `src/pages/art/series/[slug].astro`, so the Series list and all seven series
+  pages use the red arrow too. Home, About, Her Art, More to Marvel At and Shop
+  keep the normal cursor.
+- Also added to `src/pages/art.astro` (Her Art, the three doors page).
+  More to Marvel At still has the normal cursor.
+- Also added to `src/pages/shop.astro` (Shop) and `src/pages/shop/[slug].astro`
+  (every category page: both notecard sizes, Soul Support, Books, Prints). The
+  quantity box in ProductDialog is a number input, so it keeps the text cursor.
+  Only Home, About and More to Marvel At still use the normal cursor.

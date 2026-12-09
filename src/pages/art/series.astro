@@ -3,10 +3,12 @@
 // Shows one card per entry in src/data/series.ts.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CardGrid from '../../components/CardGrid.astro';
+import RedArrowCursor from '../../components/RedArrowCursor.astro';
 import { series } from '../../data/series';
 ---
 
 <BaseLayout title="Series">
+	<RedArrowCursor /> {/* Deb's red arrow as the mouse cursor on this page */}
 	<h1 class="page-title">Series</h1>
 
 	<CardGrid items={series} baseUrl="/art/series" />

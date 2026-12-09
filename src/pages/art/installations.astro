@@ -3,11 +3,13 @@
 // Shows one card per entry in src/data/installations.ts.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CardGrid from '../../components/CardGrid.astro';
+import RedArrowCursor from '../../components/RedArrowCursor.astro';
 import { installations } from '../../data/installations';
 import { frames } from '../../data/frames';
 ---
 
 <BaseLayout title="Installations & Booths">
+	<RedArrowCursor /> {/* Deb's red arrow as the mouse cursor on this page */}
 	<h1 class="page-title">Installations &amp; Booths</h1>
 
 	<CardGrid items={installations} baseUrl="/art/installations" frames={frames} />

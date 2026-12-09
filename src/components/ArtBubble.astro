@@ -8,14 +8,14 @@
 //   <ArtBubble bubbleImage={signsImg} cardImage={signsImg} text="Order this print" href="/shop/prints#print-sit-with-it-all" />
 //
 // Props (all required):
-//   bubbleImage: image in the floating 64px circle (cropped to fill it), imported from src/assets/images/
+//   bubbleImage: image in the floating 128px circle (cropped to fill it), imported from src/assets/images/
 //   cardImage:   image in the card that opens on click (shown whole); can be the same image
 //   text:  a short line shown in the open card, also used as the button's label
 //   href:  where the card's link goes
 //
 // Behavior:
 //   - Appears 2 seconds after the page loads (fade + gentle pop).
-//   - Starts closed: a 64px round bubble showing the image cropped to a circle.
+//   - Starts closed: a 128px round bubble showing the image cropped to a circle.
 //   - Click the bubble → a small card opens above it (bigger image, the text, a link).
 //   - Click the bubble again, or press Escape → back to the bubble.
 //   - It can't be dismissed completely; the bubble always stays.
@@ -54,7 +54,7 @@ const cardId = `art-bubble-card-${Math.random().toString(36).slice(2, 8)}`;
 		aria-expanded="false"
 		aria-controls={cardId}
 	>
-		<Image src={bubbleImage} alt="" width={128} class="art-bubble-thumb" />
+		<Image src={bubbleImage} alt="" width={256} class="art-bubble-thumb" />
 	</button>
 </div>
 
@@ -87,25 +87,25 @@ const cardId = `art-bubble-card-${Math.random().toString(36).slice(2, 8)}`;
 			visibility 0s;
 	}
 
-	/* The closed bubble: a 64px circle with the image cropped to fill it. */
+	/* The closed bubble: a 128px circle with the image cropped to fill it. */
 	.art-bubble-toggle {
 		display: block;
-		width: 64px;
-		height: 64px;
+		width: 128px;
+		height: 128px;
 		padding: 0;
 		border: 3px solid var(--pink);
 		border-radius: 50%;
 		background: var(--pink);
 		overflow: hidden;
 		cursor: pointer;
-		box-shadow: 0 6px 18px rgba(19, 32, 46, 0.25);
+		box-shadow: 0 12px 36px rgba(19, 32, 46, 0.25);
 		transition:
 			transform 0.2s ease,
 			box-shadow 0.2s ease;
 	}
 	.art-bubble-toggle:hover {
 		transform: translateY(-2px);
-		box-shadow: 0 10px 24px rgba(19, 32, 46, 0.3);
+		box-shadow: 0 20px 48px rgba(19, 32, 46, 0.3);
 	}
 	.art-bubble-toggle:focus-visible {
 		outline: 3px solid var(--ink);
@@ -152,6 +152,12 @@ const cardId = `art-bubble-card-${Math.random().toString(36).slice(2, 8)}`;
 		display: block;
 		width: 100%;
 		height: auto;
+		/* Tall art: cap the height so the open card (which sits above the 128px
+		   bubble) never runs off the top of the window. 100vh = the window height;
+		   the rest leaves room for the bubble, the gaps, the text, and the link.
+		   object-fit: contain shrinks the image to fit without cropping it. */
+		max-height: calc(100vh - 128px - 13rem);
+		object-fit: contain;
 		border-radius: 8px;
 	}
 	.art-bubble-text {
